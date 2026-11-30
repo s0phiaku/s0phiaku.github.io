@@ -1,0 +1,645 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sophieng.</title><style>body{margin:0;background:#E5D7CE}</style></head><body><style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap');
+@font-face{font-family:SPFallback;src:local('Noto Sans ExtraCondensed Black'),local('NotoSans-ExtraCondensedBlack');font-weight:900;font-display:swap}
+@font-face{font-family:SPFallback;src:local('Noto Sans ExtraCondensed ExtraBold'),local('NotoSans-ExtraCondensedExtraBold');font-weight:800;font-display:swap}
+#sophie-home{--bg:#E5D7CE;--ink:#292522;--accent:#B87A69;--light:#F8E5D7;--gutter:clamp(20px,4.2vw,110px);--heading:'Sofia Sans Extra Condensed','SofiaSansExtraCondensed',SPFallback,Impact,'Arial Narrow',sans-serif;position:relative;isolation:isolate;width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,Arial,sans-serif;}
+#sophie-home *,#sophie-home *::before,#sophie-home *::after{box-sizing:border-box}
+#sophie-home a{text-decoration:none;color:var(--ink)}
+#sophie-home .sp-wrap{width:100%;max-width:none;margin:0 auto;padding:0 var(--gutter);position:relative;display:flex;flex-direction:column;flex:1;min-width:0}
+#sophie-home .sp-pattern{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.15;transform:scale(1.16);transform-origin:65% 50%;}
+#sophie-home .sp-header{display:flex;justify-content:space-between;align-items:center;gap:26px;padding:clamp(18px,1.8vw,32px) 0;border-bottom:1px solid var(--ink)}
+#sophie-home .sp-logo{font:800 clamp(28px,3.5vw,54px)/.95 var(--heading);letter-spacing:normal;white-space:nowrap;}
+#sophie-home .sp-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,48px);font-size:clamp(14px,1.18vw,20px);font-weight:500;white-space:nowrap}
+#sophie-home .sp-nav a:hover,#sophie-home .sp-mobile nav a:hover{text-decoration:underline;text-underline-offset:5px}
+#sophie-home .sp-mobile{display:none;position:relative;z-index:5}
+#sophie-home .sp-mobile summary{cursor:pointer;list-style:none;padding:8px;font-weight:700}
+#sophie-home .sp-mobile summary::-webkit-details-marker{display:none}
+#sophie-home .sp-mobile nav{position:absolute;right:0;top:calc(100% + 10px);background:var(--bg);border:1px solid var(--ink);width:210px;padding:20px;display:grid;gap:14px;box-shadow:0 10px 24px #29252219}
+#sophie-home .sp-mobile:not([open]) nav{display:none}
+#sophie-home .sp-hero{display:grid;grid-template-columns:minmax(0,345fr) minmax(0,218fr);gap:clamp(25px,5.47vw,100px);align-items:center;align-content:center;flex:1;padding:clamp(26px,2.65vw,48px) 0 clamp(25px,2.2vw,40px)}
+#sophie-home .sp-left{min-width:0;position:relative;container-type:inline-size}
+#sophie-home .sp-title{margin:0;font-family:var(--heading);font-weight:900;font-size:var(--title-size,32cqw);line-height:.76;letter-spacing:normal;color:var(--ink);font-stretch:normal}
+#sophie-home .sp-title span{display:block;width:max-content;white-space:nowrap;line-height:inherit;font:inherit;letter-spacing:inherit;transform:none}
+#sophie-home .sp-left.note-below .sp-note{position:static;transform:none;margin-top:18px}
+#sophie-home .sp-note{position:absolute;left:57.7%;right:0;top:var(--note-top,50%);transform:translateY(-50%);margin:0;font-size:clamp(13px,3.1cqw,26px);font-weight:500;line-height:1.36;letter-spacing:-.025em}
+#sophie-home .sp-right{min-width:0;display:grid;gap:clamp(18px,2vw,34px);align-content:start}
+#sophie-home .sp-photo-wrap{position:relative;margin:0 0 8px;}
+#sophie-home .sp-photo{position:relative;width:100%;aspect-ratio:218/132;border:1px solid var(--ink);display:grid;place-items:center;overflow:hidden;background:var(--bg);font-size:clamp(14px,1.8vw,25px);letter-spacing:.23em}
+#sophie-home .sp-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 40%;}
+#sophie-home .sp-tag{position:absolute;bottom:-9px;left:-9px;background:var(--ink);color:var(--light);padding:8px 13px;font-size:clamp(10px,.85vw,14px);font-weight:700;letter-spacing:.06em;line-height:1.2}
+#sophie-home .sp-heading{margin:0;font-size:clamp(23px,2.23vw,40px);font-weight:600;line-height:1.21;letter-spacing:-.04em}
+#sophie-home .sp-cta{display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(12px,1.3vw,23px) 18px;background:var(--ink);color:var(--light);font-weight:700;font-size:clamp(15px,1.6vw,23px);line-height:1.25;border:1px solid var(--ink);border-radius:3px;transition:background .15s,color .15s}
+#sophie-home .sp-cta:hover{background:transparent;color:var(--ink)}
+#sophie-home .sp-ribbon{position:relative;overflow:hidden;border-top:1px solid var(--ink);padding:clamp(14px,1.7vw,30px) 0 clamp(18px,2.3vw,40px);--icon-height:clamp(48px,5.5vw,98px);--icon-gap:clamp(26px,4vw,78px);background:transparent;}
+
+#sophie-home .sp-ribbon-viewport{width:100%;overflow:hidden;--edge:clamp(20px,3.5vw,72px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--edge),#000 calc(100% - var(--edge)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--edge),#000 calc(100% - var(--edge)),transparent 100%);}
+#sophie-home .sp-track{display:flex;width:max-content;will-change:transform;animation:sp-scroll var(--duration,30s) linear infinite;}
+#sophie-home .sp-group{display:flex;flex:none;gap:var(--icon-gap);padding-right:var(--icon-gap);align-items:flex-end}
+#sophie-home .sp-icon{display:block;flex:none;height:var(--icon-height);width:calc(var(--icon-height) * var(--ratio));overflow:visible;}
+@keyframes sp-scroll{to{transform:translateX(calc(-1 * var(--distance,0px)))}}
+#sophie-home .sp-ribbon.paused .sp-track,#sophie-home .sp-ribbon:hover .sp-track{animation-play-state:paused}
+#sophie-home .sp-pause{position:absolute;right:0;top:5px;width:28px;height:28px;padding:0;display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);font:600 12px Manrope,Arial,sans-serif;cursor:pointer}
+#sophie-home :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:900px){#sophie-home .sp-nav{display:none}#sophie-home .sp-mobile{display:block}#sophie-home .sp-hero{gap:26px}#sophie-home .sp-heading{font-size:clamp(19px,2.7vw,28px)}#sophie-home .sp-note{font-size:clamp(12px,3.1cqw,19px)}}
+@media(max-width:650px){#sophie-home .sp-hero{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px;padding-top:24px;padding-bottom:24px}#sophie-home .sp-note{font-size:clamp(12px,3.6cqw,23px)}#sophie-home .sp-right{gap:22px}#sophie-home .sp-heading{font-size:clamp(23px,5.5vw,33px)}#sophie-home .sp-ribbon{--icon-height:60px;--icon-gap:30px}#sophie-home .sp-pattern{opacity:.11}}
+@media(max-width:360px){#sophie-home .sp-note{position:static;transform:none;font-size:15px;margin-top:14px}}
+@media(prefers-reduced-motion:reduce){#sophie-home .sp-track{animation:none}#sophie-home .sp-pause{display:none}}
+</style>
+<style>
+#sophie-site{background:#E5D7CE;position:relative;overflow:clip;width:100%;isolation:isolate}
+#sophie-site #sophie-home{overflow:visible}
+#sophie-site #sophie-home .sp-pattern{overflow:visible}
+#sophie-site #about{--bg:#E5D7CE;--ink:#292522;--accent:#B87A69;--paper:#F6EFE8;--gutter:clamp(20px,4.2vw,110px);--heading:'Sofia Sans Extra Condensed','SofiaSansExtraCondensed',SPFallback,Impact,'Arial Narrow',sans-serif;position:relative;color:var(--ink);font:500 16px/1.5 Manrope,Arial,sans-serif;scroll-margin-top:12px;padding:0 var(--gutter) clamp(36px,5vw,86px);background:linear-gradient(to bottom,transparent 0,#DED0C5 clamp(160px,17vw,310px))}
+#about *,#about *::before,#about *::after{box-sizing:border-box}
+#about button{font:inherit;color:inherit;cursor:pointer}
+#about .sa-intro{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);align-items:start;padding:clamp(28px,3vw,54px) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+#about .sa-profile{min-width:0;padding-right:clamp(26px,4vw,76px)}
+#about .sa-title{font:900 clamp(58px,7vw,125px)/.93 var(--heading);margin:0 0 clamp(19px,2vw,34px);letter-spacing:normal;color:var(--ink)}
+#about .sa-bio{font-size:clamp(16px,1.23vw,22px);line-height:1.55}
+#about .sa-bio p{margin:0 0 .85em}#about .sa-bio p:last-child{margin:0}
+#about .sa-bio strong{font-weight:600}
+#about .sa-education{min-width:0;border-left:1px solid #29252270;padding-left:clamp(24px,3.3vw,62px);align-self:stretch}
+#about .sa-education .sa-subtitle{font-size:clamp(40px,4.2vw,80px);margin:0 0 clamp(15px,1.5vw,25px)}
+#about .sa-section{padding:clamp(32px,4.6vw,78px) 0;border-bottom:1px solid var(--ink);min-width:0}
+#about .sa-section:last-of-type{border-bottom:0;padding-bottom:0}
+#about .sa-subtitle{font:900 clamp(44px,7vw,118px)/.95 var(--heading);margin:0 0 clamp(20px,2.4vw,36px);letter-spacing:normal;color:var(--ink);overflow-wrap:anywhere}
+#about .sa-edu{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,1.6vw,28px);align-items:start}
+#about .sa-edu h4{font-size:clamp(18px,1.5vw,26px);line-height:1.3;margin:7px 0 12px;font-weight:600}
+#about .sa-edu p{font-size:clamp(15px,1.08vw,19px);margin:4px 0;line-height:1.45}
+#about .sa-muted{color:#705A50;font-size:14px}
+#about .sa-doc{display:block;border:0;background:transparent;padding:0;text-align:left;min-width:0;width:100%}
+#about .sa-thumb{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:1.48;background:var(--paper);border:1px solid #977C6E;overflow:hidden}
+#about .sa-thumb img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#about .sa-placeholder{width:100%;height:100%;display:grid;place-items:center;padding:12px;border:0;position:relative}
+#about .sa-placeholder:before{content:'';position:absolute;inset:9px;border:1px solid #B87A6966;pointer-events:none}
+#about .sa-placeholder span{font-size:clamp(12px,1.35vw,22px);letter-spacing:.13em;text-align:center}
+#about .sa-zoom{position:absolute;right:9px;bottom:9px;background:var(--paper);border:1px solid #977C6E;width:29px;height:29px;display:grid;place-items:center;font-size:19px;line-height:1}
+#about .sa-doc:hover .sa-thumb{border-color:var(--ink)}
+#about .sa-caption{display:block;font-weight:600;font-size:clamp(14px,1.15vw,19px);margin:12px 0 3px;line-height:1.35;overflow-wrap:anywhere}
+#about .sa-meta{display:block;font-size:13px;color:#705A50;line-height:1.4}
+#about .sa-description{display:block;font-size:clamp(14px,1.05vw,17px);font-weight:500;line-height:1.5;margin:9px 0 0;color:var(--ink);overflow-wrap:anywhere}
+#about [hidden]{display:none!important}
+#about .sa-doc:focus-visible{outline-offset:-2px}
+#about .sa-dialog .sa-description{margin-top:8px}
+#about .sa-diploma{max-width:440px;justify-self:start;width:100%}
+#about .sa-diploma .sa-thumb{aspect-ratio:1.65}
+#about .sa-controls{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 12px}
+#about .sa-controls button{width:38px;height:38px;display:grid;place-items:center;background:transparent;border:1px solid #8E776B;border-radius:50%;font-size:18px;line-height:1;padding:0}
+#about .sa-controls button:hover{background:#292522;color:#F6EFE8;border-color:#292522}
+#about .sa-controls button:disabled{opacity:.35;cursor:default}
+#about .sa-viewport{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;--item-width:clamp(215px,27vw,465px);--doc-gap:clamp(18px,2.5vw,46px)}
+#about .sa-viewport::-webkit-scrollbar{display:none}
+/* Плавные края движущихся лент — как у ленты иллюстраций на главной. */
+#about .sa-viewport.is-looping,#lessons .sl-viewport.is-looping{--edge:clamp(20px,3.5vw,72px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--edge),#000 calc(100% - var(--edge)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--edge),#000 calc(100% - var(--edge)),transparent 100%);}
+
+#about .sa-track{width:max-content;display:flex;gap:var(--doc-gap);align-items:start;padding:3px 0 10px}
+#about .sa-track .sa-doc{flex:0 0 var(--item-width);width:var(--item-width)}
+#about .sa-web .sa-viewport{--item-width:clamp(195px,22vw,380px)}
+#about .sa-web .sa-thumb{aspect-ratio:1.6}
+#about .sa-empty{font-size:16px;margin:16px 0;color:#705A50}
+#about :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#about .sa-dialog{border:0;background:#F6EFE8;color:var(--ink);padding:clamp(15px,3vw,36px);width:min(92vw,1000px);max-width:92vw;max-height:92vh;max-height:92dvh;overflow:auto;box-shadow:0 12px 70px #0005;font:500 16px/1.4 Manrope,Arial,sans-serif}
+#about .sa-dialog::backdrop{background:#191511b8}
+#about .sa-dialog-head{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:16px}
+#about .sa-dialog-head h3{margin:0;font-size:clamp(18px,2vw,26px);font-weight:600}
+#about .sa-close{border:1px solid var(--ink);background:none;width:36px;height:36px;flex:none;font-size:23px;border-radius:50%;line-height:1}
+#about .sa-dialog-media img{width:100%;height:auto;max-height:70vh;object-fit:contain;display:block;margin:auto}
+#about .sa-dialog-media .sa-thumb{max-height:66vh;aspect-ratio:1.5}
+#about .sa-dialog .sa-meta{margin-top:12px}
+@media(max-width:850px){#about .sa-intro{grid-template-columns:minmax(0,1fr);gap:28px;padding:30px 0}#about .sa-profile{padding-right:0}#about .sa-education{border-left:0;border-top:1px solid #29252270;padding:26px 0 0}#about .sa-edu{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:24px}#about .sa-title{font-size:clamp(62px,11vw,94px)}}
+@media(max-width:480px){#about .sa-education .sa-subtitle{font-size:clamp(38px,11vw,52px)}}
+@media(max-width:480px){#about .sa-subtitle{font-size:clamp(38px,11vw,66px)}}
+@media(max-width:650px){#about .sa-edu{grid-template-columns:minmax(0,1fr);gap:20px}#about .sa-title{font-size:clamp(58px,15vw,86px)}#about .sa-bio{font-size:16px}#about .sa-diploma{max-width:min(100%,440px)}#about .sa-subtitle{font-size:clamp(38px,11vw,66px)}#about .sa-viewport{--item-width:clamp(210px,72vw,330px)}#about .sa-web .sa-viewport{--item-width:clamp(195px,65vw,300px)}#about .sa-section{padding:30px 0}}
+</style>
+<style>
+#sophie-site #lessons{--ink:#292522;--accent:#B87A69;--paper:#F6EFE8;--gutter:clamp(20px,4.2vw,110px);--heading:'Sofia Sans Extra Condensed','SofiaSansExtraCondensed',SPFallback,Impact,'Arial Narrow',sans-serif;position:relative;background:linear-gradient(to bottom,#DED0C5 0,#E5D7CE clamp(100px,10vw,190px));color:var(--ink);font:500 16px/1.5 Manrope,Arial,sans-serif;padding:0 var(--gutter) clamp(32px,5vw,86px);scroll-margin-top:12px}
+#lessons *,#lessons *::before,#lessons *::after{box-sizing:border-box}
+#lessons [hidden]{display:none!important}
+#lessons button{font:inherit;color:inherit;cursor:pointer}
+#lessons :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#lessons .sl-section{padding:clamp(28px,3.8vw,64px) 0;border-top:1px solid var(--ink);min-width:0}
+#lessons .sl-section:last-child{padding-bottom:0}
+#sophie-site #lessons{isolation:isolate}
+#lessons .sl-intro{position:relative}
+#lessons .sl-pattern{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden;opacity:.15}
+@media(max-width:850px){#lessons .sl-pattern{opacity:.13}}
+
+#lessons .sl-heading{font:900 clamp(72px,9.5vw,172px)/.85 var(--heading);margin:0;color:var(--ink)}
+#lessons .sl-subtitle{font:900 clamp(44px,7vw,118px)/.95 var(--heading);margin:0 0 clamp(20px,2.4vw,36px);color:var(--ink);overflow-wrap:anywhere}
+#lessons .sl-top{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-bottom:clamp(24px,3vw,48px)}
+#lessons .sl-format{margin:2px 0 0;text-align:center;font-size:clamp(13px,1vw,17px);font-weight:500;line-height:1.3}
+#lessons .sl-audiences{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #29252270}
+#lessons .sl-audience{min-width:0;padding:clamp(19px,2vw,34px) clamp(18px,2.3vw,45px) 0}
+#lessons .sl-audience:first-child{padding-left:0}#lessons .sl-audience:last-child{padding-right:0}
+#lessons .sl-audience+.sl-audience{border-left:1px solid #29252270}
+#lessons .sl-audience h3{font:900 clamp(36px,4.2vw,80px)/.98 var(--heading);margin:0 0 7px;overflow-wrap:anywhere;text-align:center}
+#lessons .sl-kicker{display:block;color:#705A50;font-size:clamp(14px,1.05vw,18px);font-weight:600;margin:0 0 18px;text-align:center}
+#lessons .sl-audience ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-size:clamp(15px,1.12vw,19px);line-height:1.45}
+#lessons .sl-audience li{position:relative;padding-left:clamp(27px,2vw,35px);list-style:none}
+#lessons .sl-audience li::before{content:"";position:absolute;left:0;top:.725em;transform:translateY(-50%);width:clamp(18px,1.45vw,26px);height:clamp(18px,1.45vw,26px);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2026%2026%22%3E%3Cpolygon%20fill%3D%22%23B87A69%22%20points%3D%2224.46%2C17.75%2015.19%2C15.19%2017.75%2C24.46%2013.00%2C16.10%208.25%2C24.46%2010.81%2C15.19%201.54%2C17.75%209.90%2C13.00%201.54%2C8.25%2010.81%2C10.81%208.25%2C1.54%2013.00%2C9.90%2017.75%2C1.54%2015.19%2C10.81%2024.46%2C8.25%2016.10%2C13.00%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;pointer-events:none}
+#lessons #sl-price-title{font-size:clamp(44px,7vw,118px)}
+#lessons .sl-price-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,4vw,76px)}
+#lessons .sl-field{border:0;padding:0;margin:0;min-width:0}#lessons .sl-field legend{font-weight:600;font-size:clamp(15px,1.2vw,20px);margin:0 0 12px;padding:0}
+#lessons .sl-choice{position:relative;display:block;cursor:pointer;min-width:0}
+#lessons .sl-choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#lessons .sl-rate-list{display:grid;gap:10px}
+#lessons .sl-rate{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(14px,1.6vw,25px);border:1px solid #977C6E;min-height:70px;font-size:clamp(15px,1.2vw,20px);line-height:1.25}
+#lessons .sl-rate strong{font-weight:700;white-space:nowrap;font-size:clamp(17px,1.5vw,25px)}
+#lessons .sl-choice input:checked+span{background:var(--ink);color:#F8E5D7;border-color:var(--ink)}
+#lessons .sl-choice input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+#lessons .sl-choice:hover input:not(:checked)+span{background:#DED0C5}
+#lessons .sl-config{border-left:1px solid #29252270;padding-left:clamp(24px,3.4vw,65px);display:grid;gap:18px;align-content:start;min-width:0}
+#lessons .sl-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#lessons .sl-option{display:grid;place-items:center;min-height:48px;padding:10px 8px;border:1px solid #977C6E;text-align:center;font-size:clamp(14px,1.12vw,19px)}
+#lessons .sl-total{border-top:1px solid #29252270;padding-top:clamp(14px,2vw,32px);display:grid;justify-items:end;gap:8px;text-align:right;min-width:0}
+#lessons .sl-total p{margin:0;font-size:clamp(14px,1.12vw,19px);color:#705A50}
+#lessons .sl-amount{display:block;font:900 clamp(64px,7.8vw,138px)/.95 var(--heading);font-variant-numeric:tabular-nums;white-space:nowrap;max-width:100%}
+#lessons .sl-materials-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:clamp(18px,2vw,32px)}
+#lessons .sl-materials-head .sl-subtitle{margin:0}
+#lessons .sl-controls{display:flex;gap:8px;flex-shrink:0}#lessons .sl-controls button{width:38px;height:38px;display:grid;place-items:center;background:transparent;border:1px solid #8E776B;border-radius:50%;font-size:18px;line-height:1;padding:0}#lessons .sl-controls button:hover{background:#292522;color:#F6EFE8;border-color:#292522}#lessons .sl-controls button:disabled{opacity:.35;cursor:default}
+#lessons .sl-viewport{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;--book-width:clamp(135px,20vw,290px);--book-gap:clamp(16px,2.4vw,40px)}
+#lessons .sl-viewport::-webkit-scrollbar{display:none}
+#lessons .sl-track{display:flex;align-items:start;gap:var(--book-gap);width:max-content;padding:3px 0 10px}
+#lessons .sl-book{width:var(--book-width);flex:0 0 var(--book-width);min-width:0;margin:0}
+#lessons .sl-cover{aspect-ratio:4/5;position:relative;display:grid;place-items:center;background:transparent;border:0;box-shadow:none;padding:0;overflow:hidden;text-align:center}
+#lessons .sl-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;border:0;box-shadow:none;background:transparent}
+#lessons .sl-cover .sl-unavailable{font-size:clamp(12px,1vw,16px);color:#705A50;padding:12px;overflow-wrap:anywhere}
+#lessons .sl-cover .sl-unavailable[hidden]{display:none}
+#lessons .sl-rules-preview{min-height:60px}
+@media(max-width:850px){#lessons .sl-top{align-items:center}#lessons .sl-audiences{grid-template-columns:minmax(0,1fr)}#lessons .sl-audience{padding:20px 0!important}#lessons .sl-audience+.sl-audience{border-left:0;border-top:1px solid #29252270}#lessons .sl-audience:last-child{padding-bottom:0!important}#lessons .sl-price-grid{grid-template-columns:minmax(0,1fr);gap:24px}#lessons .sl-config{border-left:0;border-top:1px solid #29252270;padding:24px 0 0}#lessons .sl-heading{font-size:clamp(72px,13vw,112px)}}
+@media(max-width:650px){#lessons .sl-subtitle,#lessons #sl-price-title{font-size:clamp(38px,11vw,66px)}}
+@media(max-width:480px){#lessons .sl-heading{font-size:clamp(54px,17vw,88px)}#lessons .sl-subtitle{font-size:clamp(38px,11vw,66px)}#lessons .sl-format{font-size:13px}#lessons #sl-price-title{font-size:clamp(38px,11vw,66px)}#lessons .sl-materials-head{align-items:start;flex-direction:column;gap:12px}#lessons .sl-viewport{--book-width:clamp(135px,43vw,200px)}#lessons .sl-total{gap:6px}#lessons .sl-amount{font-size:clamp(58px,17vw,80px)}}
+</style>
+<style>
+#sophie-site{--sophie-section-space:clamp(30px,4vw,70px);--sophie-heading-space:clamp(20px,2.4vw,36px)}
+#sophie-site #about{padding-bottom:var(--sophie-section-space)}
+#about .sa-section,#lessons .sl-section:not(.sl-intro){padding-top:var(--sophie-section-space);padding-bottom:var(--sophie-section-space)}
+#about .sa-section:last-of-type,#lessons .sl-section:last-child{padding-bottom:0}
+#about .sa-carousel-head,#lessons .sl-materials-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 var(--sophie-heading-space)}
+#about .sa-carousel-head .sa-subtitle,#lessons .sl-materials-head .sl-subtitle{margin:0;min-width:0}
+#about .sa-controls,#lessons .sl-controls{margin:0;flex-shrink:0}
+#lessons .sl-subtitle{margin-bottom:var(--sophie-heading-space)}
+#lessons .sl-materials-head .sl-subtitle{margin-bottom:0}
+@media(max-width:850px){
+ #about .sa-carousel,#lessons #sl-materials{display:flex;flex-direction:column;gap:0}
+ #about .sa-carousel-head,#lessons .sl-materials-head{display:contents}
+ #about .sa-carousel-head .sa-subtitle,#lessons .sl-materials-head .sl-subtitle{order:0;margin:0 0 var(--sophie-heading-space)}
+ #about .sa-viewport,#lessons .sl-viewport{order:1}
+ #about .sa-controls,#lessons .sl-controls{order:2;align-self:flex-end;margin:12px 0 0}
+ #about .sa-empty{order:3}
+}
+</style>
+<div id="sophie-site"></div>
+<script>
+/* Общий контейнер: сохраняет единый фон и непрерывность графики v21. */
+(function(){
+ const api=window.sophieModules=window.sophieModules||[];
+ function start(){
+  const host=document.getElementById('sophie-site');if(!host||host.dataset.ready)return;
+  host.dataset.ready='true';
+  const modules=api.slice().sort((a,b)=>a.order-b.order);
+  for(const m of modules){const t=document.getElementById(m.template);const target=m.parent?document.getElementById(m.parent):host;if(t&&target)target.append(t.content.cloneNode(true));}
+  for(const m of modules){try{if(m.init&&document.getElementById(m.section))m.init();}catch(e){console.error('Sophie module '+m.order,e);}}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else setTimeout(start,0);
+})();
+</script>
+
+
+<template id="sophie-module-2">
+<section id="sophie-home">
+<svg class="sp-pattern" viewBox="0 0 640 290" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sp-continuation" gradientUnits="userSpaceOnUse" x1="0" y1="275" x2="0" y2="355"><stop offset="0" stop-color="#B87A69"/><stop offset="1" stop-color="#B87A69" stop-opacity="0"/></linearGradient></defs><g fill="none" stroke="url(#sp-continuation)" stroke-width="1"><path d="M330 0 Q180 150 550 290 Q735.0 360 860 415"/><path d="M354 0 Q220 150 585 290 Q767.5 360 891 415"/><path d="M378 0 Q260 150 620 290 Q800.0 360 922 415"/><path d="M402 0 Q300 150 655 290 Q832.5 360 953 415"/><path d="M426 0 Q340 150 690 290 Q865.0 360 984 415"/><path d="M450 0 Q380 150 725 290 Q897.5 360 1015 415"/></g></svg>
+<div class="sp-wrap">
+<header class="sp-header"><a class="sp-logo" href="#sophie-home">sophieng.</a><nav class="sp-nav" aria-label="Основное меню"><a href="#about">Обо мне</a><a href="#lessons">Занятия</a><a href="#schedule">Расписание</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><details class="sp-mobile"><summary>Меню ☰</summary><nav aria-label="Основное меню"><a href="#about">Обо мне</a><a href="#lessons">Занятия</a><a href="#schedule">Расписание</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav></details></header>
+<div class="sp-hero"><div class="sp-left"><h1 class="sp-title" lang="en" aria-label="English with Sophie."><span>ENGLISH</span><span>WITH</span><span>SOPHIE.</span></h1><p class="sp-note">Индивидуальные занятия<br>для подростков<br>и взрослых.</p></div>
+<div class="sp-right"><figure class="sp-photo-wrap"><div class="sp-photo"><span>ФОТО</span><!-- Позднее замените span на img с адресом фотографии --></div><figcaption class="sp-tag" lang="en">MEET YOUR TEACHER</figcaption></figure><h2 class="sp-heading">Английский для учёбы, общения и для себя.</h2><a class="sp-cta" href="#lessons">О занятиях</a></div></div>
+<div class="sp-ribbon"><div class="sp-ribbon-viewport"><div class="sp-track" aria-hidden="true"><div class="sp-group"><svg class="sp-icon" viewBox="39.000 8.171 122.000 138.829" style="--ratio:0.878782" aria-hidden="true"><g xmlns="http://www.w3.org/2000/svg" stroke="#292522" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 139 Q48 115 56 93 Q65 74 85 77 L104 77 Q129 82 139 105 L148 139Z" fill="#B87A69" />
+<path d="M78 70 L78 85 Q91 96 103 83 L102 65" fill="#F8E5D7" />
+<path d="M66 38 Q66 19 88 17 Q114 17 117 42 L120 53 L113 57 Q109 76 94 77 Q74 77 69 60 L61 55Z" fill="#F8E5D7" />
+<path d="M67 54 Q48 43 57 25 Q65 8 87 12 Q114 4 120 31 Q107 35 97 25 Q87 41 67 43Z" fill="#292522" />
+<path d="M96 45 h1 M108 45 h1 M97 62 q6 4 12 -2" fill="none" />
+<path d="M61 108 Q73 116 84 121 M136 106 Q130 117 119 121" fill="none" />
+<path d="M44 98 Q70 92 100 112 Q130 92 156 98 L150 139 Q126 136 100 145 Q75 136 50 139Z" fill="#F8E5D7" />
+<path d="M100 112 V145 M55 107 Q75 108 91 119 M55 116 Q75 117 91 128 M110 119 Q130 108 145 107 M110 128 Q130 117 145 116" fill="none" />
+<path d="M51 130 q-10 -2 -10 -10 q0 -6 6 -4 l9 8 M149 130 q10 -2 10 -10 q0 -6 -6 -4 l-9 8" fill="#F8E5D7" />
+</g></svg><svg class="sp-icon" viewBox="13.000 26.000 166.000 118.077" style="--ratio:1.405863" aria-hidden="true"><g xmlns="http://www.w3.org/2000/svg" stroke="#292522" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 140 L51 28 L76 28 L113 140 H87 L79 113 H44 L36 140Z M51 91 H73 L62 52Z" fill="#B87A69" fill-rule="evenodd" stroke="none" />
+<path d="M111 87 Q125 68 147 68 Q177 68 177 94 V140 H156 V131 Q144 143 129 142 Q108 142 108 119 Q108 97 137 97 H154 V93 Q154 82 143 82 Q133 82 126 95Z M154 110 H138 Q128 110 128 120 Q128 130 140 130 Q148 130 154 123Z" fill="#292522" fill-rule="evenodd" stroke="none" />
+<path d="M125 49 l8 -14 M143 51 l16 -5" stroke="#B87A69" fill="none" />
+</g></svg><svg class="sp-icon" viewBox="13.000 8.828 176.000 133.172" style="--ratio:1.321595" aria-hidden="true"><g xmlns="http://www.w3.org/2000/svg" stroke="#292522" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 140 L22 109 Q30 86 55 87 Q78 87 86 106 L96 140Z" fill="#B87A69" />
+<path d="M45 77 V91 Q55 100 65 91 V76" fill="#F8E5D7" />
+<path d="M33 42 Q33 20 55 20 Q78 20 79 42 L87 53 L79 57 Q75 79 56 79 Q36 79 34 61Z" fill="#F8E5D7" />
+<path d="M33 59 Q21 49 24 31 Q29 13 47 15 Q62 4 76 22 Q83 32 79 42 Q65 39 55 28 Q46 46 33 47Z" fill="#292522" />
+<path d="M66 46 h1 M66 65 q6 3 11 -3" fill="none" />
+<path d="M105 140 L114 110 Q122 87 149 87 Q172 89 179 110 L187 140Z" fill="#F8E5D7" />
+<path d="M138 77 V91 Q149 101 159 90 V75" fill="#F8E5D7" />
+<path d="M169 39 Q169 20 147 20 Q124 20 124 44 L116 54 L124 58 Q126 78 145 79 Q164 79 168 60Z" fill="#F8E5D7" />
+<path d="M169 57 Q185 37 170 20 Q159 10 147 17 Q134 9 124 23 Q119 30 124 42 Q138 43 148 28 Q151 44 169 47Z" fill="#B87A69" />
+<path d="M133 46 h1 M127 63 q7 5 12 0" fill="none" />
+<path d="M94 41 l-6 -12 M103 37 V21 M112 41 l7 -12" stroke="#B87A69" fill="none" />
+<path d="M37 139 L44 115 M166 139 L159 115" fill="none" />
+</g></svg><svg class="sp-icon" viewBox="24.000 23.963 165.000 121.746" style="--ratio:1.355279" aria-hidden="true"><g xmlns="http://www.w3.org/2000/svg" stroke="#292522" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 61 Q26 28 65 28 Q101 28 101 58 Q101 78 82 90 Q68 100 68 112 H44 Q44 90 61 78 Q77 67 77 58 Q77 48 65 48 Q52 48 51 61Z" fill="#B87A69" stroke="none" />
+<circle cx="56" cy="129" r="13" fill="#B87A69" stroke="none" />
+<g transform="rotate(12 137 87)"><path d="M121 28 H151 L145 110 H127Z" fill="#292522" stroke="none" /><circle cx="136" cy="129" r="13" fill="#292522" stroke="none" /></g>
+<path d="M164 39 L170 26 L174 39 L187 43 L174 47 L170 60 L164 47 L152 43Z" fill="#B87A69" stroke="none" />
+</g></svg><svg class="sp-icon" viewBox="43.000 5.000 125.000 137.000" style="--ratio:0.912409" aria-hidden="true"><g xmlns="http://www.w3.org/2000/svg" stroke="#292522" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M45 140 L52 115 Q62 87 91 86 Q124 86 139 115 L150 140Z" fill="#B87A69" />
+<path d="M82 75 V90 Q95 103 108 89 V75" fill="#F8E5D7" />
+<path d="M68 45 Q68 17 97 18 Q125 18 125 46 L125 62 Q122 81 99 84 Q75 83 70 62Z" fill="#F8E5D7" />
+<path d="M70 52 Q57 34 69 20 Q82 9 98 15 Q120 5 130 29 Q132 42 125 53 L117 37 Q99 42 86 29 Q82 47 70 52Z" fill="#292522" />
+<path d="M88 53 h1 M109 53 h1 M93 69 q7 6 14 0" fill="none" />
+<path d="M60 54 V45 Q60 7 97 7 Q135 7 135 45 V54" fill="none" stroke-width="5" />
+<rect x="55" y="44" width="13" height="29" rx="6" fill="#B87A69" /><rect x="128" y="44" width="13" height="29" rx="6" fill="#B87A69" />
+<path d="M64 122 Q51 105 59 89 L63 72 Q67 66 72 73 L72 94 L82 111 M132 122 Q145 105 137 89 L133 72 Q129 66 124 73 L124 94 L114 111" fill="#F8E5D7" />
+<path d="M153 28 v-12 l13 -4 v20 M153 28 q-12 -4 -12 4 q0 7 12 1 M166 32 q-12 -4 -12 4 q0 7 12 1" stroke="#B87A69" fill="none" />
+</g></svg><svg class="sp-icon" viewBox="17.000 4.000 166.000 143.000" style="--ratio:1.160839" aria-hidden="true"><g xmlns="http://www.w3.org/2000/svg" stroke="#292522" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19 48 Q61 39 100 57 Q139 39 181 48 V138 Q141 129 100 145 Q59 129 19 138Z" fill="#B87A69" />
+<path d="M29 36 Q66 30 100 53 Q134 30 171 36 V126 Q135 120 100 140 Q65 120 29 126Z" fill="#F8E5D7" />
+<path d="M100 53 V140 M40 87 Q64 83 88 98 M40 99 Q64 95 88 110 M112 98 Q136 83 160 87 M112 110 Q136 95 160 99" fill="none" />
+<path d="M45 73 l12 -23 l12 23 M50 64 H64" stroke="#B87A69" fill="none" stroke-width="3.5" /><path d="M122 50 V74 H132 Q143 74 143 66 Q143 60 136 60 Q142 58 142 54 Q142 50 133 50Z M122 60 H136" stroke="#292522" fill="none" stroke-width="3.5" />
+<path d="M84 23 l-6 -12 M100 20 V6 M116 23 l6 -12" stroke="#B87A69" fill="none" />
+</g></svg></div></div></div><button class="sp-pause" type="button" aria-label="Остановить анимацию" aria-pressed="false">Ⅱ</button></div>
+</div></section>
+</template>
+<script>
+(window.sophieModules=window.sophieModules||[]).push({order:2,template:"sophie-module-2",section:"sophie-home",parent:null,init:function(){
+
+(function(){const h=document.getElementById('sophie-home');if(!h)return;const r=h.querySelector('.sp-ribbon'),t=h.querySelector('.sp-track'),g=t.firstElementChild,b=h.querySelector('.sp-pause');function size(){const w=g.getBoundingClientRect().width;if(!w)return;const n=Math.max(2,Math.ceil(r.clientWidth/w)+1);while(t.children.length<n)t.appendChild(g.cloneNode(true));while(t.children.length>n)t.lastElementChild.remove();t.style.setProperty('--distance',w+'px');t.style.setProperty('--duration',Math.round(w/35)+'s')}size();if('ResizeObserver'in window){const ro=new ResizeObserver(size);ro.observe(r);ro.observe(g)}else window.addEventListener('resize',size);b.addEventListener('click',()=>{const p=r.classList.toggle('paused');b.textContent=p?'▶':'Ⅱ';b.setAttribute('aria-pressed',String(p));b.setAttribute('aria-label',p?'Продолжить анимацию':'Остановить анимацию')});const m=h.querySelector('.sp-mobile');m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.removeAttribute('open')));})();
+
+(function(){
+ const home=document.getElementById('sophie-home');if(!home)return;
+ const left=home.querySelector('.sp-left'),title=home.querySelector('.sp-title'),note=home.querySelector('.sp-note'),words=[...title.querySelectorAll('span')];
+ const hero=home.querySelector('.sp-hero'),header=home.querySelector('.sp-header'),ribbon=home.querySelector('.sp-ribbon');
+ let frame=0,lastWidth=-1;
+ function fit(){
+  const width=left.clientWidth;if(!width)return;
+  lastWidth=width;left.classList.remove('note-below');
+  title.style.setProperty('--title-size','100px');
+  const widths=words.map(w=>w.getBoundingClientRect().width);
+  if(!widths.every(w=>w>0))return;
+  const inline=window.innerWidth>360;
+  let size=100*Math.min(width*.985/Math.max(...widths),inline?width*.545/widths[1]:Infinity);
+  if(window.innerWidth>650){
+   const css=getComputedStyle(hero), available=(window.visualViewport?.height||window.innerHeight)-header.offsetHeight-ribbon.offsetHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom);
+   size=Math.min(size,Math.max(100,available/(3*.76)));
+  }
+  title.style.setProperty('--title-size',Math.floor(size*10)/10+'px');
+  const row=words[1];left.style.setProperty('--note-top',(row.offsetTop+row.offsetHeight/2)+'px');
+  if(inline && note.offsetHeight>row.offsetHeight-4)left.classList.add('note-below');
+ }
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(fit)}
+ fit();window.addEventListener('resize',schedule);if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule);
+ if('ResizeObserver'in window){new ResizeObserver(()=>{if(left.clientWidth!==lastWidth)schedule()}).observe(left)}
+ if(document.fonts){document.fonts.ready.then(schedule);document.fonts.addEventListener('loadingdone',schedule)}
+})();
+
+}});
+</script>
+
+
+<template id="sophie-module-3">
+<section id="about" aria-labelledby="sa-about-heading">
+  <div class="sa-intro"><div class="sa-profile"><h2 id="sa-about-heading" class="sa-title">ОБО МНЕ:</h2>
+    <div class="sa-bio"><p>Меня зовут Софья. Я репетитор по английскому языку с высшим педагогическим образованием. За три года работы с учениками мне не раз приходилось сталкиваться с тем, что за непониманием английского стоят не столько сложности самого языка, сколько пробелы в знаниях и неудачный опыт обучения.</p><p>На своих занятиях я стараюсь создать обстановку, в которой можно спокойно задавать вопросы, обсуждать непонятное и не бояться ошибок. При этом я сторонник систематической работы и считаю, что доброжелательность преподавателя не должна исключать требовательности.</p><p>Мне интересна методическая сторона преподавания: как человек усваивает иностранный язык, что влияет на качество обучения и как сделать работу на занятиях более продуктивной. Именно этим вопросам я уделяю особое внимание в своём профессиональном развитии.</p></div>
+    </div>
+  <section class="sa-education" aria-labelledby="sa-education-title"><div class="sa-edu"><div><h3 class="sa-subtitle" id="sa-education-title">ОБРАЗОВАНИЕ</h3><p class="sa-muted">2021–2026</p><h4>Рязанский государственный университет имени С. А. Есенина</h4><p>Институт иностранных языков</p><p>Педагогическое образование (с двумя профилями подготовки)</p><p>Иностранный язык (английский язык) и информатика</p><p>Бакалавриат · 44.03.05</p></div><div class="sa-diploma" id="sa-diploma"></div></div></section>
+  </div>
+  <section class="sa-section" aria-labelledby="sa-cert-title"><div class="sa-carousel" id="sa-cert" aria-label="Сертификаты"><div class="sa-carousel-head"><h3 class="sa-subtitle" id="sa-cert-title">СЕРТИФИКАТЫ</h3><div class="sa-controls"><button type="button" data-action="prev" aria-label="Предыдущий сертификат">←</button><button type="button" data-action="pause" aria-label="Остановить движение" aria-pressed="false">Ⅱ</button><button type="button" data-action="next" aria-label="Следующий сертификат">→</button></div></div><div class="sa-viewport" tabindex="0" aria-label="Лента сертификатов"><div class="sa-track"></div></div><p class="sa-empty" hidden>Документы пока не добавлены.</p></div></section>
+  <section class="sa-section sa-web" aria-labelledby="sa-web-title"><div class="sa-carousel" id="sa-web"><div class="sa-carousel-head"><h3 class="sa-subtitle" id="sa-web-title">ВЕБИНАРЫ И КОНФЕРЕНЦИИ</h3><div class="sa-controls"><button type="button" data-action="prev" aria-label="Предыдущий вебинар">←</button><button type="button" data-action="pause" aria-label="Остановить движение" aria-pressed="false">Ⅱ</button><button type="button" data-action="next" aria-label="Следующий вебинар">→</button></div></div><div class="sa-viewport" tabindex="0" aria-label="Лента вебинаров и конференций"><div class="sa-track"></div></div><p class="sa-empty" hidden>Документы пока не добавлены.</p></div></section>
+  <dialog class="sa-dialog" aria-labelledby="sa-dialog-title"><div class="sa-dialog-head"><h3 id="sa-dialog-title"></h3><button class="sa-close" aria-label="Закрыть" type="button">×</button></div><div class="sa-dialog-media"></div><div class="sa-meta sa-dialog-meta"></div><p class="sa-description sa-dialog-description" hidden></p></dialog>
+</section>
+</template>
+<script>
+(window.sophieModules=window.sophieModules||[]).push({order:3,template:"sophie-module-3",section:"about",parent:null,init:function(){
+
+(function(){
+ const about=document.getElementById('about'); if(!about)return;
+ /* ДАННЫЕ ПОРТФОЛИО
+    previewMode=true: показ рамок вместо ещё не загруженных изображений.
+    Перед публикацией измените на false: документы без изображения и пустые разделы будут скрыты.
+    image — прямая HTTPS-ссылка на изображение, загруженное в Tilda.
+    title — точное название, meta — организация и дата, description — краткое пояснение цели курса.
+    Новые полученные документы добавляйте отдельными объектами в certificates или webinars.
+    Запланированные, но не завершённые курсы не добавляйте в портфолио. */
+ const previewMode=true;
+ const diploma={title:'Диплом',image:'',kind:'ДИПЛОМ'};
+ const certificates=[
+  {title:'Assessing Speaking',meta:'International House London · 25.11.2026',description:'Изучение критериев оценивания устной речи и способов выявления трудностей в говорении.',image:'',kind:'СЕРТИФИКАТ'},
+  {title:'Giving Feedback (Second Edition)',meta:'Cambridge English · 21.11.2026',description:'Изучение способов давать обратную связь, которая помогает ученику понимать свои ошибки и работать над ними.',image:'',kind:'СЕРТИФИКАТ'}
+ ];
+ const webinars=[
+  {title:'Cambridge Global Preparation Centre Event',meta:'Cambridge English · 15.10.2026',description:'Знакомство с подходами к подготовке учащихся к экзаменам Cambridge English.',image:'',kind:'КОНФЕРЕНЦИЯ'}
+ ];
+ const available=docs=>docs.filter(d=>previewMode||Boolean(d.image?.trim()));
+ const dialog=about.querySelector('.sa-dialog');let lastFocus=null;const carousels=[];
+ const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
+ function thumb(d,zoom){
+  const el=make('span','sa-thumb');
+  function placeholder(){const ph=make('span','sa-placeholder');ph.append(make('span','',d.kind||'ДОКУМЕНТ'));el.append(ph)}
+  if(d.image){const img=make('img');img.alt=d.title;img.loading='lazy';img.addEventListener('error',()=>{img.remove();placeholder()},{once:true});img.src=d.image;el.append(img)}else placeholder();
+  if(zoom){const z=make('span','sa-zoom','+');z.setAttribute('aria-hidden','true');el.append(z)}return el
+ }
+ function open(d,button){
+  lastFocus=button;dialog.querySelector('h3').textContent=d.title;const m=dialog.querySelector('.sa-dialog-media');m.replaceChildren();
+  if(d.image){const img=make('img');img.alt=d.title;img.addEventListener('error',()=>m.replaceChildren(thumb({...d,image:''},false)),{once:true});img.src=d.image;m.append(img)}else m.append(thumb(d,false));
+  const meta=dialog.querySelector('.sa-dialog-meta'),desc=dialog.querySelector('.sa-dialog-description');meta.textContent=d.meta||'';meta.hidden=!d.meta;desc.textContent=d.description||'';desc.hidden=!d.description;dialog.showModal()
+ }
+ dialog.querySelector('.sa-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});dialog.addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});for(const c of carousels)c.resumeAfterDialog();lastFocus=null});
+ function card(d,clone=false){const b=make('button','sa-doc');b.type='button';b.setAttribute('aria-label','Увеличить: '+d.title);if(clone)b.tabIndex=-1;b.append(thumb(d,true),make('span','sa-caption',d.title));if(d.meta)b.append(make('span','sa-meta',d.meta));if(d.description)b.append(make('span','sa-description',d.description));b.addEventListener('click',()=>open(d,b));return b}
+ const diplomaContainer=about.querySelector('#sa-diploma');
+ if(diploma.image||previewMode)diplomaContainer.append(card(diploma));else{diplomaContainer.hidden=true;diplomaContainer.parentElement.style.gridTemplateColumns='minmax(0,1fr)'}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function carousel(id){const el=about.querySelector(id),view=el.querySelector('.sa-viewport'),track=el.querySelector('.sa-track'),pause=el.querySelector('[data-action=pause]'),prev=el.querySelector('[data-action=prev]'),next=el.querySelector('[data-action=next]');let data=[],cycle=0,stopped=reduced.matches,hover=false,focus=false,visible=false,hold=0,pos=0,previous=0,rendering=false;
+ function syncPause(){pause.textContent=stopped?'▶':'Ⅱ';pause.setAttribute('aria-pressed',String(stopped));pause.setAttribute('aria-label',stopped?'Продолжить движение':'Остановить движение')}
+ function rebuild(){if(rendering)return;rendering=true;track.replaceChildren();view.scrollLeft=0;pos=0;cycle=0;el.querySelector('.sa-empty').hidden=!!data.length;view.hidden=!data.length;for(const d of data)track.append(card(d));if(data.length>1){const gap=parseFloat(getComputedStyle(track).columnGap)||0;cycle=track.getBoundingClientRect().width+gap;if(cycle>0){const copies=Math.max(2,Math.ceil(view.clientWidth/cycle)+2);for(let n=1;n<copies;n++)for(const d of data)track.append(card(d,true))}}view.classList.toggle('is-looping',cycle>0);pause.disabled=prev.disabled=next.disabled=!cycle;el.querySelector('.sa-controls').hidden=!cycle;syncPause();rendering=false}
+ function set(docs){data=docs;el.closest('.sa-section').hidden=!data.length;rebuild()}
+ function move(delta){if(!cycle)return;hold=performance.now()+2400;pos=(view.scrollLeft+delta%cycle+cycle)%cycle;view.scrollLeft=pos}
+ const step=()=>{const c=track.firstElementChild;return c?c.getBoundingClientRect().width+(parseFloat(getComputedStyle(track).columnGap)||0):0};prev.addEventListener('click',()=>move(-step()));next.addEventListener('click',()=>move(step()));pause.addEventListener('click',()=>{stopped=!stopped;syncPause()});view.addEventListener('mouseenter',()=>hover=true);view.addEventListener('mouseleave',()=>hover=false);view.addEventListener('focusin',e=>focus=e.target.matches(':focus-visible'));view.addEventListener('focusout',e=>{if(!view.contains(e.relatedTarget))focus=false});view.addEventListener('touchstart',()=>hold=performance.now()+3500,{passive:true});view.addEventListener('touchmove',()=>hold=performance.now()+3500,{passive:true});view.addEventListener('wheel',()=>hold=performance.now()+2500,{passive:true});view.addEventListener('keydown',e=>{if(e.target===view&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();move(e.key==='ArrowRight'?step():-step())}});
+ new IntersectionObserver(entries=>visible=entries[0].isIntersecting).observe(view);let lastWidth=view.clientWidth;new ResizeObserver(()=>{const w=view.clientWidth;if(Math.abs(w-lastWidth)>1){lastWidth=w;if(data.length)rebuild()}}).observe(view);reduced.addEventListener('change',()=>{stopped=reduced.matches;syncPause()});
+ function frame(now){const dt=Math.min(50,now-(previous||now));previous=now;if(cycle&&visible&&!stopped&&!hover&&!focus&&!dialog.open&&now>hold){if(Math.abs(view.scrollLeft-pos)>2)pos=view.scrollLeft;pos=(pos+dt*.026)%cycle;view.scrollLeft=pos}else pos=view.scrollLeft;requestAnimationFrame(frame)}requestAnimationFrame(frame);const api={set,resumeAfterDialog(){hover=false;focus=false;hold=0;pos=view.scrollLeft;previous=performance.now()}};carousels.push(api);return api}
+ const cert=carousel('#sa-cert'),web=carousel('#sa-web');
+ cert.set(available(certificates));web.set(available(webinars));
+})();
+
+}});
+</script>
+
+
+<template id="sophie-module-4">
+<section id="lessons" aria-labelledby="sl-title">
+ <svg class="sl-pattern" viewBox="0 0 1000 1600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke="#B87A69" stroke-width="3"><path vector-effect="non-scaling-stroke" d="M-85 25 C 509.6 25, 910 352.9, 910 787.5 S 509.6 1550, -85 1550"/><path vector-effect="non-scaling-stroke" d="M-85 97 C 454.2 97, 811 393.9, 811 787.5 S 454.2 1478, -85 1478"/><path vector-effect="non-scaling-stroke" d="M-85 169 C 398.7 169, 712 435.0, 712 787.5 S 398.7 1406, -85 1406"/><path vector-effect="non-scaling-stroke" d="M-85 241 C 343.3 241, 613 476.0, 613 787.5 S 343.3 1334, -85 1334"/><path vector-effect="non-scaling-stroke" d="M-85 313 C 287.8 313, 514 517.0, 514 787.5 S 287.8 1262, -85 1262"/><path vector-effect="non-scaling-stroke" d="M-85 385 C 232.4 385, 415 558.1, 415 787.5 S 232.4 1190, -85 1190"/></g></svg>
+ <div class="sl-section sl-intro">
+  <div class="sl-top"><h2 id="sl-title" class="sl-heading">ЗАНЯТИЯ</h2><p class="sl-format">Онлайн, индивидуально, 60 минут</p></div>
+  <div class="sl-audiences">
+   <article class="sl-audience"><h3>ШКОЛЬНИКИ</h3><span class="sl-kicker">5–11 классы</span><ul><li>Освоение школьной программы</li><li>Устранение пробелов и повышение успеваемости</li><li>Изучение английского вне школьной программы</li><li>Подготовка к ОГЭ и ЕГЭ</li><li>Развитие разговорных навыков</li></ul></article>
+   <article class="sl-audience"><h3>СТУДЕНТЫ</h3><span class="sl-kicker">Колледжи и техникумы</span><ul><li>Помощь в освоении учебной программы</li><li>Восполнение пробелов в знаниях</li><li>Подготовка к зачётам и экзаменам</li><li>Общий английский (General English)</li></ul></article>
+   <article class="sl-audience"><h3>ВЗРОСЛЫЕ</h3><span class="sl-kicker">General English</span><ul><li>Английский с нуля</li><li>Восстановление ранее полученных знаний</li><li>Повышение общего уровня владения языком</li></ul></article>
+  </div>
+ </div>
+ <section class="sl-section" aria-labelledby="sl-price-title"><h3 id="sl-price-title" class="sl-subtitle">СТОИМОСТЬ ЗАНЯТИЙ</h3>
+  <div class="sl-price-grid" id="sl-calculator">
+   <fieldset class="sl-field"><legend>Направление</legend><div class="sl-rate-list">
+    <label class="sl-choice"><input type="radio" name="sl-rate" value="1600" checked><span class="sl-rate"><span>Общие занятия</span><strong>1 600 ₽</strong></span></label>
+    <label class="sl-choice"><input type="radio" name="sl-rate" value="1900"><span class="sl-rate"><span>Подготовка к ОГЭ</span><strong>1 900 ₽</strong></span></label>
+    <label class="sl-choice"><input type="radio" name="sl-rate" value="2100"><span class="sl-rate"><span>Подготовка к ЕГЭ</span><strong>2 100 ₽</strong></span></label>
+   </div></fieldset>
+   <div class="sl-config">
+    <fieldset class="sl-field"><legend>Занятий в неделю</legend><div class="sl-options"><label class="sl-choice"><input type="radio" name="sl-frequency" value="2" checked><span class="sl-option">2 занятия</span></label><label class="sl-choice"><input type="radio" name="sl-frequency" value="3"><span class="sl-option">3 занятия</span></label></div></fieldset>
+    <fieldset class="sl-field"><legend>Абонемент</legend><div class="sl-options"><label class="sl-choice"><input type="radio" name="sl-weeks" value="2" checked><span class="sl-option">2 недели</span></label><label class="sl-choice"><input type="radio" name="sl-weeks" value="4"><span class="sl-option">4 недели</span></label></div></fieldset>
+    <div class="sl-total" aria-live="polite" aria-atomic="true"><output class="sl-amount" id="sl-amount" aria-label="Стоимость абонемента">6 400 ₽</output><p id="sl-count">4 занятия</p></div>
+   </div>
+  </div>
+ </section>
+</section>
+</template>
+<script>
+(window.sophieModules=window.sophieModules||[]).push({order:4,template:"sophie-module-4",section:"lessons",parent:null,init:function(){
+
+(function(){
+ const root=document.getElementById('lessons');if(!root)return;
+ const calc=root.querySelector('#sl-calculator');const number=new Intl.NumberFormat('ru-RU');
+ const selected=name=>Number(calc.querySelector('input[name="'+name+'"]:checked').value);
+ function update(){const count=selected('sl-frequency')*selected('sl-weeks');root.querySelector('#sl-count').textContent=count+' '+(count===4?'занятия':'занятий');root.querySelector('#sl-amount').textContent=number.format(count*selected('sl-rate'))+' ₽'}
+ calc.addEventListener('change',update);update();
+
+})();
+
+}});
+</script>
+
+<!-- Учебные материалы: авторские разработки добавим позже; пока только текстовый список. -->
+<template id="sophie-module-5">
+<section class="sl-section" id="sl-materials" aria-labelledby="sl-materials-title">
+<h3 class="sl-subtitle" id="sl-materials-title">УЧЕБНЫЕ МАТЕРИАЛЫ</h3>
+<details class="sl-book-list">
+<summary><span>Используемые учебные пособия</span><span class="sl-book-toggle" aria-hidden="true"></span></summary>
+<div class="sl-book-groups">
+<div class="sl-book-group"><h4>Школьники</h4><ul><li>GoGetter</li><li>Wider World</li><li>Own It!</li><li>Get Involved!</li><li>Solutions</li><li>Focus</li><li>Gateway to the World</li></ul></div>
+<div class="sl-book-group"><h4>Студенты и взрослые</h4><ul><li>English File</li><li>Empower</li><li>Speakout</li><li>Outcomes</li><li>Roadmap</li></ul></div>
+<div class="sl-book-group"><h4>Дополнительные пособия</h4><ul><li>Essential Grammar in Use</li><li>English Grammar in Use</li><li>Advanced Grammar in Use</li><li>English Vocabulary in Use</li><li>English Collocations in Use</li><li>English Phrasal Verbs in Use</li><li>English Idioms in Use</li><li>Oxford Word Skills</li></ul></div>
+</div>
+</details>
+</section>
+</template>
+<style>
+#lessons .sl-book-list{border:0;width:100%;font-size:clamp(15px,1.12vw,19px)}
+#lessons .sl-book-list summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(15px,1.6vw,25px) 0;cursor:pointer;list-style:none;font-weight:600;color:var(--ink)}
+#lessons .sl-book-list summary span:first-child{font:900 clamp(24px,2.2vw,36px)/1.05 var(--heading);color:var(--ink)}
+#lessons .sl-book-list summary::-webkit-details-marker{display:none}
+#lessons .sl-book-list summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#lessons .sl-book-toggle{width:26px;height:26px;flex:0 0 26px;position:relative;color:#B87A69}
+#lessons .sl-book-toggle:before,#lessons .sl-book-toggle:after{content:"";position:absolute;top:50%;left:15%;width:70%;height:1.5px;background:currentColor;transform:translateY(-50%)}
+#lessons .sl-book-toggle:after{transform:translateY(-50%) rotate(90deg)}
+#lessons .sl-book-list[open] .sl-book-toggle:after{transform:translateY(-50%)}
+#lessons .sl-book-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,45px);padding:8px 0 clamp(20px,2.4vw,36px)}
+#lessons .sl-book-group{min-width:0}
+#lessons .sl-book-group+.sl-book-group{border-left:1px solid #29252245;padding-left:clamp(18px,2vw,32px)}
+#lessons .sl-book-group h4{font-weight:700;font-size:inherit;margin:0 0 12px;color:#705A50}
+#lessons .sl-book-group ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;line-height:1.45}
+#lessons .sl-book-group li{list-style:none;overflow-wrap:anywhere}
+@media(max-width:850px){#lessons .sl-book-groups{grid-template-columns:1fr;gap:20px}#lessons .sl-book-group+.sl-book-group{border-left:0;border-top:1px solid #29252245;padding:18px 0 0}}
+</style>
+<script>
+(window.sophieModules=window.sophieModules||[]).push({order:5,template:"sophie-module-5",section:"sl-materials",parent:"lessons"});
+</script>
+
+
+<template id="sophie-module-6">
+<section class="sl-section" id="sl-rules" aria-labelledby="sl-rules-title"><h3 class="sl-subtitle" id="sl-rules-title">ПРАВИЛА ЗАНЯТИЙ</h3><div class="sl-rules-preview"><!-- Сюда будет добавлен согласованный с юристом текст. Периодичность: не реже двух раз в неделю; меньшая — исключительно по индивидуальной договорённости. --></div></section>
+</template>
+<script>
+(window.sophieModules=window.sophieModules||[]).push({order:6,template:"sophie-module-6",section:"sl-rules",parent:"lessons",init:function(){
+// Режим макета: скрыть до согласования договора, установив true.
+document.getElementById('sl-rules').hidden=false;
+}});
+</script>
+
+<style>
+#schedule{--ink:#292522;--accent:#B87A69;--gutter:clamp(20px,4.2vw,110px);--heading:'Sofia Sans Extra Condensed','SofiaSansExtraCondensed',SPFallback,Impact,'Arial Narrow',sans-serif;position:relative;isolation:isolate;padding:0 var(--gutter) clamp(36px,5vw,86px);background:#E5D7CE;color:var(--ink);font:500 16px/1.45 Manrope,Arial,sans-serif;scroll-margin-top:12px;overflow:hidden}
+#schedule *,#schedule *::before,#schedule *::after{box-sizing:border-box}
+#schedule .ss-pattern{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.19}
+#schedule .ss-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:clamp(20px,3vw,48px);border-top:1px solid var(--ink);padding-top:clamp(30px,4vw,70px)}
+#schedule h2{font:900 clamp(58px,7vw,125px)/.93 var(--heading);margin:0;color:var(--ink);letter-spacing:normal}
+#schedule .ss-zone{font-size:clamp(10px,1vw,15px);letter-spacing:.07em;margin:0 0 4px;white-space:nowrap}
+#schedule .ss-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(8px,1.3vw,24px)}
+#schedule .ss-day{display:flex;flex-direction:column;min-width:0}
+#schedule .ss-day h3{font:900 clamp(25px,3vw,48px)/1 var(--heading);margin:0 0 8px;padding:0 0 10px;text-align:center;border-bottom:1px solid #292522aa}
+#schedule .ss-slots{display:flex;flex-direction:column;gap:3px}
+#schedule .ss-slot{display:flex;align-items:center;justify-content:space-between;gap:3px;min-height:clamp(45px,5.4vw,82px);padding:4px 5px 5px;border-bottom:1px solid #29252226;font-size:clamp(13px,1.25vw,21px);font-variant-numeric:tabular-nums;white-space:nowrap;color:#827268}
+#schedule .ss-slot svg{width:clamp(25px,3.8vw,60px);height:clamp(32px,4.5vw,70px);flex:none;display:block}
+#schedule .ss-slot.ss-free{background:#B87A69;color:#FFF2E8;font-weight:700;border-bottom-color:transparent}
+#schedule .ss-slot.ss-free svg{width:clamp(15px,2.4vw,36px);height:clamp(15px,2.4vw,36px)}
+#schedule .ss-reserve{flex:1;background:#C8B4A64d;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 3px;text-align:center;gap:8px}
+#schedule .ss-reserve svg{width:75%;max-width:125px;height:auto;max-height:140px;margin-bottom:10px}
+#schedule .ss-reserve strong{font:900 clamp(23px,2.8vw,43px)/1 var(--heading)}
+#schedule .ss-reserve span{font-size:clamp(10px,1vw,15px);line-height:1.35}
+#schedule .ss-reserve small{font-size:clamp(9px,.9vw,13px);line-height:1.35;color:#68564C}
+#schedule .ss-legend{display:flex;gap:25px;align-items:center;border-top:1px solid #29252266;margin-top:22px;padding-top:15px;font-size:clamp(12px,1.2vw,18px)}
+#schedule .ss-legend span{display:inline-flex;gap:8px;align-items:center}
+#schedule .ss-legend i{width:16px;height:16px;display:inline-block;background:#B87A69}
+#schedule .ss-legend span:last-child i{background:#D5C6BB}
+@media(max-width:850px){#schedule .ss-grid{grid-template-columns:repeat(5,minmax(0,1fr))}#schedule .ss-day:nth-child(6),#schedule .ss-day:nth-child(7){grid-column:span 2}#schedule .ss-reserve{min-height:170px}#schedule .ss-reserve svg{max-height:75px}#schedule .ss-slot{font-size:13px}}
+@media(max-width:540px){#schedule .ss-head{align-items:flex-start;flex-direction:column;gap:7px}#schedule .ss-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}#schedule .ss-day:nth-child(6),#schedule .ss-day:nth-child(7){grid-column:auto}#schedule .ss-day:nth-child(5){grid-column:1 / -1}#schedule .ss-day:nth-child(7){grid-column:auto}#schedule .ss-slot{font-size:16px;min-height:48px}#schedule .ss-slot svg{width:36px;height:40px}#schedule .ss-slot.ss-free svg{width:22px;height:22px}#schedule .ss-reserve{min-height:180px}#schedule .ss-reserve span,#schedule .ss-reserve small{font-size:12px}}
+</style>
+<template id="sophie-module-7">
+<section id="schedule" aria-labelledby="ss-title"><svg class="ss-pattern" viewBox="0 0 740 590" preserveAspectRatio="none" aria-hidden="true"><path d="M420 0 C800 210 445 330 720 590" stroke="#B87A69" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/><path d="M435 0 C812 210 462 330 735 590" stroke="#B87A69" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/><path d="M450 0 C824 210 479 330 750 590" stroke="#B87A69" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/><path d="M465 0 C836 210 496 330 765 590" stroke="#B87A69" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/><path d="M480 0 C848 210 513 330 780 590" stroke="#B87A69" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/><path d="M495 0 C860 210 530 330 795 590" stroke="#B87A69" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="ss-head"><h2 id="ss-title">РАСПИСАНИЕ</h2><p class="ss-zone">ЧАСОВОЙ ПОЯС · МСК</p></div><div class="ss-grid"></div><div class="ss-legend"><span><i aria-hidden="true"></i>Свободно</span><span><i aria-hidden="true"></i>Занято</span></div></section>
+</template>
+<script>
+(window.sophieModules=window.sophieModules||[]).push({order:7,template:"sophie-module-7",section:"schedule",parent:null,init:function(){
+// УСЛОВНОЕ РАСПИСАНИЕ. Перед публикацией замените на актуальное.
+// Для каждого дня указывайте только время начала занятых занятий в формате ЧЧ:ММ.
+const occupied={
+ 'ПН':['12:00','14:30','15:45','18:15'],
+ 'ВТ':['13:15','14:30','17:00','19:30'],
+ 'СР':['12:00','14:30','15:45','17:00','19:30'],
+ 'ЧТ':['13:15','15:45','17:00','18:15'],
+ 'ПТ':['12:00','13:15','15:45','18:15','19:30']
+};
+// Общее время начала занятий. Для отдельных дней используйте dayTimes ниже.
+const times=['12:00','13:15','14:30','15:45','17:00','18:15','19:30'];
+// Например: const dayTimes={'ПТ':['12:00','13:15']};
+const dayTimes={};
+const duration=60;
+const days=['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
+const fullDays=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const people=["<svg viewBox=\"39 8 122 139\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#292522\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 139 Q48 115 56 93 Q65 74 85 77 L104 77 Q129 82 139 105 L148 139Z\" fill=\"#B87A69\"></path><path d=\"M78 70 L78 85 Q91 96 103 83 L102 65\" fill=\"#F8E5D7\"></path><path d=\"M66 38 Q66 19 88 17 Q114 17 117 42 L120 53 L113 57 Q109 76 94 77 Q74 77 69 60 L61 55Z\" fill=\"#F8E5D7\"></path><path d=\"M67 54 Q48 43 57 25 Q65 8 87 12 Q114 4 120 31 Q107 35 97 25 Q87 41 67 43Z\" fill=\"#292522\"></path><path d=\"M96 45 h1 M108 45 h1 M97 62 q6 4 12 -2\" fill=\"none\"></path><path d=\"M61 108 Q73 116 84 121 M136 106 Q130 117 119 121\" fill=\"none\"></path><path d=\"M44 98 Q70 92 100 112 Q130 92 156 98 L150 139 Q126 136 100 145 Q75 136 50 139Z\" fill=\"#F8E5D7\"></path><path d=\"M100 112 V145 M55 107 Q75 108 91 119 M55 116 Q75 117 91 128 M110 119 Q130 108 145 107 M110 128 Q130 117 145 116\" fill=\"none\"></path><path d=\"M51 130 q-10 -2 -10 -10 q0 -6 6 -4 l9 8 M149 130 q10 -2 10 -10 q0 -6 -6 -4 l-9 8\" fill=\"#F8E5D7\"></path></g></svg>", "<svg viewBox=\"13 8 85 134\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#292522\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 140 L22 109 Q30 86 55 87 Q78 87 86 106 L96 140Z\" fill=\"#A0AE96\"></path><path d=\"M45 77 V91 Q55 100 65 91 V76\" fill=\"#F8E5D7\"></path><path d=\"M33 42 Q33 20 55 20 Q78 20 79 42 L87 53 L79 57 Q75 79 56 79 Q36 79 34 61Z\" fill=\"#F8E5D7\"></path><path d=\"M33 59 Q21 49 24 31 Q29 13 47 15 Q62 4 76 22 Q83 32 79 42 Q65 39 55 28 Q46 46 33 47Z\" fill=\"#292522\"></path><path d=\"M66 46 h1 M66 65 q6 3 11 -3\" fill=\"none\"></path><path d=\"M37 139 L44 115\" fill=\"none\"></path></g></svg>", "<svg viewBox=\"103 8 86 134\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#292522\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M105 140 L114 110 Q122 87 149 87 Q172 89 179 110 L187 140Z\" fill=\"#8EA6B1\"></path><path d=\"M138 77 V91 Q149 101 159 90 V75\" fill=\"#F8E5D7\"></path><path d=\"M169 39 Q169 20 147 20 Q124 20 124 44 L116 54 L124 58 Q126 78 145 79 Q164 79 168 60Z\" fill=\"#F8E5D7\"></path><path d=\"M169 57 Q185 37 170 20 Q159 10 147 17 Q134 9 124 23 Q119 30 124 42 Q138 43 148 28 Q151 44 169 47Z\" fill=\"#B87A69\"></path><path d=\"M133 46 h1 M127 63 q7 5 12 0\" fill=\"none\"></path><path d=\"M166 139 L159 115\" fill=\"none\"></path></g></svg>", "<svg viewBox=\"43 5 110 137\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#292522\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M45 140 L52 115 Q62 87 91 86 Q124 86 139 115 L150 140Z\" fill=\"#C2A0AA\"></path><path d=\"M82 75 V90 Q95 103 108 89 V75\" fill=\"#F8E5D7\"></path><path d=\"M68 45 Q68 17 97 18 Q125 18 125 46 L125 62 Q122 81 99 84 Q75 83 70 62Z\" fill=\"#F8E5D7\"></path><path d=\"M70 52 Q57 34 69 20 Q82 9 98 15 Q120 5 130 29 Q132 42 125 53 L117 37 Q99 42 86 29 Q82 47 70 52Z\" fill=\"#292522\"></path><path d=\"M88 53 h1 M109 53 h1 M93 69 q7 6 14 0\" fill=\"none\"></path><path d=\"M60 54 V45 Q60 7 97 7 Q135 7 135 45 V54\" fill=\"none\" stroke-width=\"5\"></path><rect fill=\"#B87A69\" height=\"29\" rx=\"6\" width=\"13\" x=\"55\" y=\"44\"></rect><rect fill=\"#B87A69\" height=\"29\" rx=\"6\" width=\"13\" x=\"128\" y=\"44\"></rect><path d=\"M64 122 Q51 105 59 89 L63 72 Q67 66 72 73 L72 94 L82 111 M132 122 Q145 105 137 89 L133 72 Q129 66 124 73 L124 94 L114 111\" fill=\"#F8E5D7\"></path></g></svg>", "<svg viewBox=\"39 4 122 143\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#292522\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 139 Q48 115 56 93 Q65 74 85 77 L104 77 Q129 82 139 105 L148 139Z\" fill=\"#C3AA79\"></path><path d=\"M66 41 Q52 25 65 13 Q85 0 106 12 Q125 18 123 48 L130 86 Q118 94 103 84 L78 85 Q64 94 53 84Z\" fill=\"#292522\"></path><path d=\"M78 70 L78 85 Q91 96 103 83 L102 65\" fill=\"#F8E5D7\"></path><path d=\"M66 38 Q66 19 88 17 Q114 17 117 42 L120 53 L113 57 Q109 76 94 77 Q74 77 69 60 L61 55Z\" fill=\"#F8E5D7\"></path><path d=\"M67 54 Q48 43 57 25 Q65 8 87 12 Q114 4 120 31 Q107 35 97 25 Q87 41 67 43Z\" fill=\"#292522\"></path><path d=\"M96 45 h1 M108 45 h1 M97 62 q6 4 12 -2\" fill=\"none\"></path><path d=\"M61 108 Q73 116 84 121 M136 106 Q130 117 119 121\" fill=\"none\"></path><path d=\"M44 98 Q70 92 100 112 Q130 92 156 98 L150 139 Q126 136 100 145 Q75 136 50 139Z\" fill=\"#F8E5D7\"></path><path d=\"M100 112 V145 M55 107 Q75 108 91 119 M55 116 Q75 117 91 128 M110 119 Q130 108 145 107 M110 128 Q130 117 145 116\" fill=\"none\"></path><path d=\"M51 130 q-10 -2 -10 -10 q0 -6 6 -4 l9 8 M149 130 q10 -2 10 -10 q0 -6 -6 -4 l-9 8\" fill=\"#F8E5D7\"></path></g></svg>", "<svg viewBox=\"13 8 85 134\" aria-hidden=\"true\" focusable=\"false\"><g stroke=\"#292522\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 140 L22 109 Q30 86 55 87 Q78 87 86 106 L96 140Z\" fill=\"#B8A7BF\"></path><path d=\"M45 77 V91 Q55 100 65 91 V76\" fill=\"#F8E5D7\"></path><path d=\"M33 42 Q33 20 55 20 Q78 20 79 42 L87 53 L79 57 Q75 79 56 79 Q36 79 34 61Z\" fill=\"#F8E5D7\"></path><path d=\"M33 59 Q21 49 24 31 Q29 13 47 15 Q62 4 76 22 Q83 32 79 42 Q65 39 55 28 Q46 46 33 47Z\" fill=\"#292522\"></path><path d=\"M66 46 h1 M66 65 q6 3 11 -3\" fill=\"none\"></path><path d=\"M37 139 L44 115\" fill=\"none\"></path><path d=\"M58 39 H76 Q80 39 80 43 V50 Q80 54 75 54 H63 Q58 54 58 50Z M33 44 H58 M48 91 L55 105 L63 91\" fill=\"none\"></path></g></svg>"];
+const star='<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"><polygon fill="#F8E5D7" points="24.46,17.75 15.19,15.19 17.75,24.46 13.00,16.10 8.25,24.46 10.81,15.19 1.54,17.75 9.90,13.00 1.54,8.25 10.81,10.81 8.25,1.54 13.00,9.90 17.75,1.54 15.19,10.81 24.46,8.25 16.10,13.00"/></svg>';
+const grid=document.querySelector('#schedule .ss-grid');
+function end(t){let [h,m]=t.split(':').map(Number);let v=h*60+m+duration;return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');}
+for(const [i,d] of days.entries()){
+ const col=document.createElement('div');col.className='ss-day';const h=document.createElement('h3');h.textContent=d;h.setAttribute('aria-label',fullDays[i]);col.append(h);
+ if(i<5){const list=document.createElement('div');list.className='ss-slots';for(const [j,t] of (dayTimes[d]||times).entries()){const busy=occupied[d]?.includes(t);const slot=document.createElement('div');slot.className='ss-slot'+(busy?'':' ss-free');slot.title=t+'–'+end(t)+' · '+(busy?'Занято':'Свободно');slot.setAttribute('aria-label',slot.title);const label=document.createElement('span');label.textContent=t;slot.append(label);slot.insertAdjacentHTML('beforeend',busy?people[(i*3+j)%people.length]:star);list.append(slot);}col.append(list);}else{const reserve=document.createElement('div');reserve.className='ss-reserve';reserve.innerHTML=people[i===5?0:3]+'<strong>РЕЗЕРВ</strong><span>для переноса занятий</span><small>по договорённости</small>';col.append(reserve);}grid.append(col);
+}
+
+}});
+</script>
+<!-- SOPHIENG · БЛОК 08 · ОТЗЫВЫ. Вставить целиком в T123 после блока 07. -->
+<style>
+#reviews{--ink:#292522;--accent:#B87A69;--gutter:clamp(20px,4.2vw,110px);--heading:'Sofia Sans Extra Condensed','SofiaSansExtraCondensed',SPFallback,Impact,'Arial Narrow',sans-serif;position:relative;isolation:isolate;overflow:hidden;padding:0 var(--gutter) clamp(36px,5vw,86px);background:#E5D7CE;color:var(--ink);font:500 16px/1.45 Manrope,Arial,sans-serif;scroll-margin-top:12px}
+#reviews[hidden],#sophie-home a.sr-nav-hidden{display:none!important}
+#reviews *,#reviews *::before,#reviews *::after{box-sizing:border-box}
+#reviews .sr-pattern{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.17}
+#reviews .sr-layout{display:grid;grid-template-columns:minmax(0,59fr) minmax(0,41fr);align-items:stretch;border-top:1px solid #29252270;padding-top:clamp(26px,3vw,54px);gap:clamp(18px,2.2vw,40px)}
+#reviews .sr-left{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+#reviews .sr-art{display:block;width:100%;height:auto;overflow:visible}
+#reviews .sr-title{font-family:var(--heading);font-weight:900;letter-spacing:normal;fill:var(--ink)}
+#reviews .sr-heading-accessible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+#reviews button{font:inherit;cursor:pointer;color:inherit}
+#reviews .sr-leave{margin-top:clamp(14px,2vw,30px);background:var(--ink);color:#F8E5D7;border:1px solid var(--ink);padding:clamp(12px,1.3vw,23px) clamp(25px,4vw,70px);font-size:clamp(15px,1.2vw,22px);font-weight:700;border-radius:0}
+#reviews .sr-leave:hover{background:transparent;color:var(--ink)}
+#reviews .sr-right{min-width:0;border-left:1px solid #29252250;padding-left:clamp(18px,2vw,38px);display:flex;flex-direction:column;justify-content:center}
+#reviews .sr-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:clamp(240px,27vw,470px)}
+#reviews .sr-card{min-width:0;margin:0;padding:0 clamp(12px,1.6vw,28px) 12px 0;display:flex;flex-direction:column;gap:12px}
+#reviews .sr-card+.sr-card{border-left:1px solid #29252240;padding:0 0 12px clamp(12px,1.6vw,28px)}
+#reviews .sr-quote{font:900 clamp(64px,7vw,125px)/.8 Georgia,serif;color:var(--accent);height:.65em}
+#reviews .sr-text{font-size:clamp(14px,1.05vw,19px);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#reviews .sr-author{margin-top:auto;padding-top:16px;display:grid;gap:4px;overflow-wrap:anywhere}
+#reviews .sr-author strong{font:900 clamp(22px,2vw,34px)/1.1 var(--heading)}
+#reviews .sr-author small{color:#705A50;font-size:clamp(12px,.9vw,16px)}
+#reviews .sr-skeleton{display:grid;gap:clamp(10px,1vw,18px);padding-top:10px}
+#reviews .sr-skeleton span{height:3px;background:#AD9A8D;opacity:.65;border-radius:2px}
+#reviews .sr-controls{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #29252250;padding-top:clamp(12px,1.3vw,22px);margin-top:clamp(15px,1.5vw,25px);gap:12px;color:#705A50;font-size:clamp(12px,1vw,17px)}
+#reviews .sr-arrows{display:flex;gap:10px}
+#reviews .sr-arrows button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #8E776B;background:transparent;padding:0}
+#reviews .sr-arrows button:hover:not(:disabled){background:var(--ink);color:#F8E5D7}
+#reviews .sr-arrows button:disabled{opacity:.35;cursor:default}
+#reviews button:focus-visible,#reviews a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#reviews .sr-preview-note{font-size:12px;color:#705A50;margin:12px 0 0}
+#reviews .sr-dialog{background:#E5D7CE;color:var(--ink);border:1px solid var(--ink);padding:clamp(22px,4vw,40px);width:min(480px,calc(100% - 32px));max-height:90vh;overflow:auto}
+#reviews .sr-dialog::backdrop{background:#29252280}
+#reviews .sr-dialog h3{font:900 40px/1 var(--heading);margin:0 32px 18px 0}
+#reviews .sr-close{position:absolute;right:12px;top:12px;background:none;border:0;font-size:26px}
+#reviews .sr-dialog p{margin:0 0 14px}
+#reviews .sr-dialog a{color:var(--ink);text-underline-offset:4px}
+#reviews .sr-dialog [hidden]{display:none!important}
+@media(max-width:850px){#reviews .sr-layout{grid-template-columns:minmax(0,1fr);gap:28px}#reviews .sr-left{max-width:680px}#reviews .sr-right{border-left:0;border-top:1px solid #29252250;padding:24px 0 0}#reviews .sr-cards{min-height:230px}}
+@media(max-width:600px){#reviews .sr-cards{grid-template-columns:minmax(0,1fr);min-height:200px}#reviews .sr-card{padding:0 0 12px}#reviews .sr-leave{width:100%}#reviews .sr-quote{font-size:76px}}
+</style>
+<template id="sophie-module-8">
+<section id="reviews" hidden aria-labelledby="sr-heading">
+<svg class="sr-pattern" viewBox="0 0 960 465" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#B87A69" stroke-width="1.5"><path d="M-150 465 C260 360 180 80 490 -50"/><path d="M-124 465 C285 360 205 80 515 -50"/><path d="M-98 465 C310 360 230 80 540 -50"/><path d="M-72 465 C335 360 255 80 565 -50"/><path d="M-46 465 C360 360 280 80 590 -50"/><path d="M-20 465 C385 360 305 80 615 -50"/></g></svg>
+<div class="sr-layout"><div class="sr-left">
+<h2 class="sr-heading-accessible" id="sr-heading">Отзывы учащихся</h2>
+<svg class="sr-art" viewBox="20 40 535 315" aria-hidden="true">
+<text class="sr-title sr-first" x="20" y="218" font-size="162" textLength="405" lengthAdjust="spacingAndGlyphs">ОТЗЫВЫ</text>
+<text class="sr-title sr-second" x="20" y="340" font-size="116" textLength="525" lengthAdjust="spacingAndGlyphs">УЧАЩИХСЯ</text>
+<g class="sr-person" transform="translate(390 104)" stroke="#292522" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 36 C34 13 47 0 68 2 C88 0 101 15 98 37 C95 57 112 71 103 86 Q99 94 87 90 Q75 101 64 92 Q49 101 37 89 Q24 85 34 68 Q43 54 40 36Z" fill="#AD9277"/>
+<path d="M39 141 Q56 125 82 128 L112 132 Q128 135 132 151 L143 188 L128 195 L108 159 L71 160 Q47 161 39 150Z" fill="#B5A395"/>
+<path d="M39 137 Q62 130 81 140 L103 158 Q110 165 107 176 L95 219 L78 215 L84 173 L54 157 Q36 153 39 137Z" fill="#CCBBAA"/>
+<path d="M128 190 L133 203 L144 199 L139 185 M79 210 L76 223 L90 226 L95 215" fill="#F8E5D7"/>
+<path d="M131 201 Q137 204 145 197 L159 205 Q167 211 157 215 L133 215 Q125 212 131 201Z M75 222 Q83 225 91 221 L103 231 Q109 238 99 240 L76 237 Q69 234 75 222Z" fill="#F8E5D7"/>
+<path d="M132 211 L160 212 M74 233 L103 237" fill="none" stroke-width="1.5"/>
+<path d="M59 57 L58 74 Q68 85 81 73 L80 54" fill="#F8E5D7"/>
+<path d="M49 32 Q49 12 70 13 Q90 13 92 33 L102 43 L92 47 Q90 65 74 66 Q54 65 51 48Z" fill="#F8E5D7"/>
+<ellipse cx="83" cy="36" rx="1.7" ry="2.1" fill="#292522" stroke="none"/>
+<path d="M79 30 Q83 28 87 30 M82 53 Q87 56 92 51" fill="none" stroke-width="1.6"/>
+<path d="M57 72 Q68 83 81 72 Q100 75 102 101 L99 135 Q76 146 40 141 L42 102 Q43 79 57 72Z" fill="#B87A69"/>
+<path d="M56 77 Q68 91 84 77" fill="none" stroke-width="1.5"/>
+<path d="M73 9 C58 0 40 9 39 28 C37 42 46 47 41 61 C35 75 34 91 47 99 Q57 104 64 96 C53 85 60 72 56 61 C50 49 50 42 56 34 Q66 27 73 9Z" fill="#AD9277"/>
+<path d="M73 9 Q90 3 98 23 Q99 29 96 35 C85 31 79 20 73 9Z" fill="#AD9277"/>
+<path d="M61 15 Q44 22 47 39 M47 57 Q52 70 45 84" stroke="#79634F" stroke-width="1.2" fill="none"/>
+<path d="M90 84 Q102 82 105 99 L112 114 L126 92 L136 98 L125 124 Q119 137 108 130 L90 112" fill="#B87A69"/>
+<path d="M125 94 L128 84 Q131 78 135 82 L138 89 Q142 94 136 101Z" fill="#F8E5D7"/>
+<path d="M112 70 L117 91 Q119 96 128 96 Q139 96 140 89 L144 70Z" fill="#F8E5D7"/>
+<ellipse cx="128" cy="70" rx="16" ry="4" fill="#F8E5D7"/>
+<ellipse cx="128" cy="71" rx="12" ry="2.4" fill="#795B47" stroke="none"/>
+<path d="M143 74 Q155 71 153 82 Q152 90 140 89" fill="none"/>
+<path d="M123 60 Q118 53 124 48 M134 60 Q129 53 135 47" fill="none" stroke="#B87A69" stroke-width="1.5"/>
+<path d="M47 88 Q35 91 38 111 L48 137 Q51 146 62 147 L93 152 L95 140 L64 132 L57 106" fill="#B87A69"/>
+<path d="M93 140 L101 139 Q107 139 110 144 L114 149 Q113 154 108 151 L104 148 Q98 155 93 152Z" fill="#F8E5D7"/>
+<path d="M42 138 Q68 144 83 139" fill="none" stroke-width="1.3"/>
+</g></svg>
+<button type="button" class="sr-leave">Оставить отзыв</button>
+</div><div class="sr-right"><div class="sr-cards" aria-live="polite"></div><div class="sr-controls"><span class="sr-count"></span><div class="sr-arrows"><button class="sr-prev" type="button" aria-label="Предыдущий отзыв"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5 L8 12 L15 19 M8 12 H21"/></svg></button><button class="sr-next" type="button" aria-label="Следующий отзыв"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5 L16 12 L9 19 M3 12 H16"/></svg></button></div></div><p class="sr-preview-note" hidden>Предпросмотр: здесь будут настоящие отзывы.</p></div></div>
+<dialog class="sr-dialog"><button type="button" class="sr-close" aria-label="Закрыть">×</button><h3>ОСТАВИТЬ ОТЗЫВ</h3><p>Отзывы публикуются после модерации.</p><p class="sr-unconnected">Форма отправки пока не подключена.</p><a class="sr-form-link" hidden target="_blank" rel="noopener noreferrer">Перейти к форме отзыва</a></dialog>
+</section></template>
+<script>
+(window.sophieModules=window.sophieModules||[]).push({order:8,template:'sophie-module-8',section:'reviews',init:function(){
+// ========== НАСТРОЙКИ: редактировать только этот участок ==========
+const publish = false; // true — показывать раздел с настоящими отзывами
+const preview = true; // true — тестовый макет с серыми полосами, только на закрытой копии
+const formUrl = ''; // ссылка HTTPS на подключённую форму сбора отзывов
+const reviews = [
+ // Добавляйте только реальные отзывы, разрешённые к публикации.
+ // Формат записи: {name:'Имя', role:'Ученик', text:'Текст отзыва'},
+ // Допустимые подписи, например: Ученик, Родитель ученика.
+];
+// ========== КОНЕЦ НАСТРОЕК ==========
+const root=document.getElementById('reviews');
+const data=reviews.filter(r=>r&&typeof r.text==='string'&&r.text.trim()&&typeof r.name==='string'&&r.name.trim());
+const visible=preview||(publish&&data.length>0);
+root.hidden=!visible;
+document.querySelectorAll('#sophie-home a[href="#reviews"]').forEach(a=>a.classList.toggle('sr-nav-hidden',!visible));
+if(!visible)return;
+const mock=preview&&data.length===0;
+const items=mock?Array.from({length:4},(_,i)=>({name:'Имя',role:i%2?'Родитель ученика':'Ученик',text:''})):data;
+root.querySelector('.sr-preview-note').hidden=true;
+const mobile=matchMedia('(max-width:600px)');let index=0;
+const cards=root.querySelector('.sr-cards'),prev=root.querySelector('.sr-prev'),next=root.querySelector('.sr-next'),count=root.querySelector('.sr-count');
+function el(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;}
+function render(){const per=mobile.matches?1:2;const max=Math.max(0,items.length-per);index=Math.min(index,max);cards.replaceChildren();for(const [i,r] of items.slice(index,index+per).entries()){const card=el('figure','sr-card');const q=el('div','sr-quote','“');q.setAttribute('aria-hidden','true');card.append(q);if(mock){const sk=el('div','sr-skeleton');sk.setAttribute('aria-hidden','true');for(const w of (i===0?[96,100,91,99,84,94,98,78,90,63]:[97,89,99,88,95,96,69])){const bar=el('span');bar.style.width=w+'%';sk.append(bar);}card.append(sk);}else{card.append(el('blockquote','sr-text',r.text));}const cap=el('figcaption','sr-author');cap.append(el('strong','',r.name),el('small','',r.role||''));card.append(cap);cards.append(card);}const pad=n=>String(n).padStart(2,'0');count.textContent=items.length?pad(index+1)+' / '+pad(max+1):'00 / 00';prev.disabled=index===0;next.disabled=index>=max;}
+prev.addEventListener('click',()=>{index=Math.max(0,index-1);render();});next.addEventListener('click',()=>{index++;render();});mobile.addEventListener('change',render);render();
+const dialog=root.querySelector('.sr-dialog');const link=root.querySelector('.sr-form-link');try{const u=new URL(formUrl);if(u.protocol==='https:'){link.href=u.href;link.hidden=false;root.querySelector('.sr-unconnected').hidden=true;}}catch(e){}
+root.querySelector('.sr-leave').addEventListener('click',()=>dialog.showModal());root.querySelector('.sr-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();}});
+// Координаты и ширина надписей соответствуют согласованному SVG-макету.
+// Сохраняем один шрифт; корректируем только кегль для одинаковой высоты букв
+// при загрузке основного шрифта или его резервной версии.
+function fit(){
+ const first=root.querySelector('.sr-first'),second=root.querySelector('.sr-second');
+ const ctx=document.createElement('canvas').getContext('2d');
+ for(const [text,height] of [[first,134],[second,96]]){
+  const family=getComputedStyle(text).fontFamily;
+  ctx.font='900 160px '+family;
+  const m=ctx.measureText(text.textContent);
+  if(m.actualBoundingBoxAscent>0)text.setAttribute('font-size',160*height/m.actualBoundingBoxAscent);
+ }
+}
+fit();if(document.fonts)document.fonts.ready.then(fit);
+}});
+</script>
+
+</body></html>
