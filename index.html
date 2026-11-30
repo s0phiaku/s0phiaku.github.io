@@ -45,6 +45,7 @@
 #sophie-home .sp-ribbon.paused .sp-track,#sophie-home .sp-ribbon:hover .sp-track{animation-play-state:paused}
 #sophie-home .sp-pause{position:absolute;right:0;top:5px;width:28px;height:28px;padding:0;display:grid;place-items:center;border:1px solid var(--ink);border-radius:50%;background:var(--bg);color:var(--ink);font:600 12px Manrope,Arial,sans-serif;cursor:pointer}
 #sophie-home :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(min-width:901px){#sophie-home .sp-note{left:62.5%}}
 @media(max-width:900px){#sophie-home .sp-nav{display:none}#sophie-home .sp-mobile{display:block}#sophie-home .sp-hero{gap:26px}#sophie-home .sp-heading{font-size:clamp(19px,2.7vw,28px)}#sophie-home .sp-note{font-size:clamp(12px,3.1cqw,19px)}}
 @media(max-width:650px){#sophie-home .sp-hero{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px;padding-top:24px;padding-bottom:24px}#sophie-home .sp-note{font-size:clamp(12px,3.6cqw,23px)}#sophie-home .sp-right{gap:22px}#sophie-home .sp-heading{font-size:clamp(23px,5.5vw,33px)}#sophie-home .sp-ribbon{--icon-height:60px;--icon-gap:30px}#sophie-home .sp-pattern{opacity:.11}}
 @media(max-width:360px){#sophie-home .sp-note{position:static;transform:none;font-size:15px;margin-top:14px}}
@@ -286,8 +287,10 @@
   const widths=words.map(w=>w.getBoundingClientRect().width);
   if(!widths.every(w=>w>0))return;
   const inline=window.innerWidth>360;
-  let size=100*Math.min(width*.985/Math.max(...widths),inline?width*.545/widths[1]:Infinity);
-  if(window.innerWidth>650){
+  const wide=window.innerWidth>900;
+  const withLimit=wide?.59:.545;
+  let size=100*Math.min(width*.985/Math.max(...widths),inline?width*withLimit/widths[1]:Infinity);
+  if(!wide && window.innerWidth>650){
    const css=getComputedStyle(hero), available=(window.visualViewport?.height||window.innerHeight)-header.offsetHeight-ribbon.offsetHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom);
    size=Math.min(size,Math.max(100,available/(3*.76)));
   }
