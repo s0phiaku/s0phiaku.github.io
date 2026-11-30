@@ -305,7 +305,7 @@
   <div class="sa-intro"><div class="sa-profile"><h2 id="sa-about-heading" class="sa-title">ОБО МНЕ:</h2>
     <div class="sa-bio"><p>Меня зовут Софья. Я репетитор по английскому языку с высшим педагогическим образованием. За три года работы с учениками мне не раз приходилось сталкиваться с тем, что за непониманием английского стоят не столько сложности самого языка, сколько пробелы в знаниях и неудачный опыт обучения.</p><p>На своих занятиях я стараюсь создать обстановку, в которой можно спокойно задавать вопросы, обсуждать непонятное и не бояться ошибок. При этом я сторонник систематической работы и считаю, что доброжелательность преподавателя не должна исключать требовательности.</p><p>Мне интересна методическая сторона преподавания: как человек усваивает иностранный язык, что влияет на качество обучения и как сделать работу на занятиях более продуктивной. Именно этим вопросам я уделяю особое внимание в своём профессиональном развитии.</p></div>
     </div>
-  <section class="sa-education" aria-labelledby="sa-education-title"><div class="sa-edu"><div><h3 class="sa-subtitle" id="sa-education-title">ОБРАЗОВАНИЕ</h3><p class="sa-muted">2021–2026</p><h4>Рязанский государственный университет имени С. А. Есенина</h4><p>Институт иностранных языков</p><p>Педагогическое образование (с двумя профилями подготовки)</p><p>Иностранный язык (английский язык) и информатика</p><p>Бакалавриат · 44.03.05</p></div><div class="sa-diploma" id="sa-diploma"></div></div></section>
+  <section class="sa-education" aria-labelledby="sa-education-title"><div class="sa-edu"><div><h3 class="sa-subtitle" id="sa-education-title">ОБРАЗОВАНИЕ</h3><p class="sa-muted">2021–2026</p><h4>Рязанский государственный университет имени С. А. Есенина</h4><p>Институт иностранных языков</p><p>Педагогическое образование (с двумя профилями подготовки)</p><p>Иностранный язык (английский и информатика)</p><p>Бакалавриат · 44.03.05</p></div><div class="sa-diploma" id="sa-diploma"></div></div></section>
   </div>
   <section class="sa-section" aria-labelledby="sa-cert-title"><div class="sa-carousel" id="sa-cert" aria-label="Сертификаты"><div class="sa-carousel-head"><h3 class="sa-subtitle" id="sa-cert-title">СЕРТИФИКАТЫ</h3><div class="sa-controls"><button type="button" data-action="prev" aria-label="Предыдущий сертификат">←</button><button type="button" data-action="pause" aria-label="Остановить движение" aria-pressed="false">Ⅱ</button><button type="button" data-action="next" aria-label="Следующий сертификат">→</button></div></div><div class="sa-viewport" tabindex="0" aria-label="Лента сертификатов"><div class="sa-track"></div></div><p class="sa-empty" hidden>Документы пока не добавлены.</p></div></section>
   <section class="sa-section sa-web" aria-labelledby="sa-web-title"><div class="sa-carousel" id="sa-web"><div class="sa-carousel-head"><h3 class="sa-subtitle" id="sa-web-title">ВЕБИНАРЫ И КОНФЕРЕНЦИИ</h3><div class="sa-controls"><button type="button" data-action="prev" aria-label="Предыдущий вебинар">←</button><button type="button" data-action="pause" aria-label="Остановить движение" aria-pressed="false">Ⅱ</button><button type="button" data-action="next" aria-label="Следующий вебинар">→</button></div></div><div class="sa-viewport" tabindex="0" aria-label="Лента вебинаров и конференций"><div class="sa-track"></div></div><p class="sa-empty" hidden>Документы пока не добавлены.</p></div></section>
@@ -348,9 +348,9 @@
   const meta=dialog.querySelector('.sa-dialog-meta'),desc=dialog.querySelector('.sa-dialog-description');meta.textContent=d.meta||'';meta.hidden=!d.meta;desc.textContent=d.description||'';desc.hidden=!d.description;dialog.showModal()
  }
  dialog.querySelector('.sa-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});dialog.addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});for(const c of carousels)c.resumeAfterDialog();lastFocus=null});
- function card(d,clone=false){const b=make('button','sa-doc');b.type='button';b.setAttribute('aria-label','Увеличить: '+d.title);if(clone)b.tabIndex=-1;b.append(thumb(d,true),make('span','sa-caption',d.title));if(d.meta)b.append(make('span','sa-meta',d.meta));if(d.description)b.append(make('span','sa-description',d.description));b.addEventListener('click',()=>open(d,b));return b}
+ function card(d,clone=false,showCaption=true){const b=make('button','sa-doc');b.type='button';b.setAttribute('aria-label','Увеличить: '+d.title);if(clone)b.tabIndex=-1;b.append(thumb(d,true));if(showCaption)b.append(make('span','sa-caption',d.title));if(d.meta)b.append(make('span','sa-meta',d.meta));if(d.description)b.append(make('span','sa-description',d.description));b.addEventListener('click',()=>open(d,b));return b}
  const diplomaContainer=about.querySelector('#sa-diploma');
- if(diploma.image||previewMode)diplomaContainer.append(card(diploma));else{diplomaContainer.hidden=true;diplomaContainer.parentElement.style.gridTemplateColumns='minmax(0,1fr)'}
+ if(diploma.image||previewMode)diplomaContainer.append(card(diploma,false,false));else{diplomaContainer.hidden=true;diplomaContainer.parentElement.style.gridTemplateColumns='minmax(0,1fr)'}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  function carousel(id){const el=about.querySelector(id),view=el.querySelector('.sa-viewport'),track=el.querySelector('.sa-track'),pause=el.querySelector('[data-action=pause]'),prev=el.querySelector('[data-action=prev]'),next=el.querySelector('[data-action=next]');let data=[],cycle=0,stopped=reduced.matches,hover=false,focus=false,visible=false,hold=0,pos=0,previous=0,rendering=false;
  function syncPause(){pause.textContent=stopped?'▶':'Ⅱ';pause.setAttribute('aria-pressed',String(stopped));pause.setAttribute('aria-label',stopped?'Продолжить движение':'Остановить движение')}
@@ -639,6 +639,110 @@ function fit(){
  }
 }
 fit();if(document.fonts)document.fonts.ready.then(fit);
+}});
+</script>
+
+<!-- SOPHIENG · БЛОК 09 · КОНТАКТЫ. -->
+<style>
+#contacts{--ink:#292522;--accent:#B87A69;--gutter:clamp(20px,4.2vw,110px);--heading:'Sofia Sans Extra Condensed','SofiaSansExtraCondensed',SPFallback,Impact,'Arial Narrow',sans-serif;position:relative;isolation:isolate;overflow:hidden;padding:0 var(--gutter);background:#E5D7CE;color:var(--ink);font:500 16px/1.45 Manrope,Arial,sans-serif;scroll-margin-top:12px}
+#contacts *,#contacts *::before,#contacts *::after{box-sizing:border-box}
+#contacts .sc-pattern{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.17}
+#contacts .sc-layout{display:grid;grid-template-columns:minmax(0,43.4fr) minmax(0,56.6fr);align-items:stretch;border-top:1px solid #29252280;padding-top:clamp(24px,2.7vw,50px);padding-bottom:clamp(26px,3.3vw,60px)}
+#contacts .sc-left{min-width:0;padding-right:clamp(20px,3vw,55px);display:flex;flex-direction:column;justify-content:flex-start}
+#contacts .sc-heading{font:900 clamp(90px,12.5vw,220px)/.87 var(--heading);letter-spacing:normal;font-stretch:normal;margin:0 0 clamp(10px,1.3vw,25px);white-space:nowrap}
+#contacts .sc-intro{font-size:clamp(16px,1.35vw,22px)!important;line-height:1.35;margin:0 0 clamp(18px,2vw,28px);max-width:none;width:100%}
+#contacts .sc-links{border-top:1px solid #29252259;display:grid;grid-template-rows:repeat(3,auto);flex:none}
+#contacts .sc-link{display:grid;grid-template-columns:clamp(28px,2.7vw,44px) minmax(0,1fr) clamp(20px,1.9vw,32px);align-items:center;gap:clamp(12px,1.6vw,28px);min-height:clamp(78px,6.8vw,120px);padding:clamp(10px,1vw,18px) 0;color:var(--ink)!important;text-decoration:none!important;border-bottom:1px solid #29252259;transition:color .18s ease}
+#contacts .sc-link:hover{color:#985847!important}
+#contacts .sc-link:focus-visible,#contacts .sc-footer a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#contacts .sc-icon,#contacts .sc-arrow{display:block;width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#contacts .sc-link strong{display:block;font-family:var(--heading);font-size:clamp(33px,3vw,50px)!important;line-height:1.02;font-weight:800;margin-bottom:4px}
+#contacts .sc-link small{display:block;font-size:clamp(15px,1.5vw,25px)!important;color:inherit;overflow-wrap:anywhere;line-height:1.3}
+#contacts .sc-right{min-width:0;border-left:1px solid #29252259;position:relative;display:flex;align-items:center;margin-right:calc(-1 * var(--gutter));padding-left:clamp(17px,2.5vw,45px)}
+#contacts .sc-art{width:100%;height:auto;display:block;overflow:visible}
+#contacts .sc-girl{position:absolute;right:0;bottom:0;height:calc(100% - clamp(24px,2.4vw,42px));width:auto;max-width:27%;display:block;overflow:visible;pointer-events:none;z-index:0}
+#contacts .sc-layout,#contacts .sc-footer{position:relative;z-index:1}
+@media(max-width:850px){#contacts .sc-girl{height:auto;width:clamp(125px,39vw,285px);max-width:none}}
+#contacts .sc-slogan{font-family:var(--heading);font-weight:900;font-size:120px;fill:var(--ink);letter-spacing:normal;font-stretch:normal}
+#contacts .sc-footer{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;min-height:clamp(64px,6vw,96px);padding:clamp(12px,1.6vw,24px) 0;background:#E5D7CE;border-top:1px solid #29252259;font-size:clamp(19px,1.95vw,32px)!important}
+#contacts .sc-footer::before{content:"";position:absolute;inset:0 calc(-1 * var(--gutter));background:inherit;z-index:-1}
+#contacts .sc-footer a{color:var(--ink)!important;text-decoration:none!important}
+#contacts .sc-footer a:hover{text-decoration:none!important;opacity:.82}
+#contacts .sc-logo{justify-self:start;align-self:center;font:800 clamp(42px,4.3vw,74px)/.95 var(--heading)}
+#contacts .sc-top{justify-self:end;align-self:center;display:inline-flex;align-items:center;justify-content:center;width:clamp(48px,4.4vw,76px);height:clamp(48px,4.4vw,76px);white-space:nowrap}
+#contacts .sc-top svg{display:block;width:100%!important;height:100%!important;fill:none;stroke:currentColor;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+#contacts .sc-intro,#contacts .sc-link small{font-family:Manrope,Arial,sans-serif}
+@media(min-width:1101px){#contacts .sc-intro{white-space:nowrap}}
+@media(max-width:850px){#contacts .sc-layout{grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:0}#contacts .sc-left{padding-right:0}#contacts .sc-links{flex:none;grid-template-rows:none}#contacts .sc-heading{font-size:clamp(88px,18vw,150px)}#contacts .sc-intro{font-size:17px!important}#contacts .sc-link{min-height:78px}#contacts .sc-link strong{font-size:34px!important}#contacts .sc-link small{font-size:16px!important}#contacts .sc-right{border-left:0;padding-left:0;margin-right:calc(-1 * var(--gutter));max-width:680px;justify-self:end;width:calc(100% + var(--gutter));}#contacts .sc-art{max-height:490px}}
+@media(max-width:480px){#contacts .sc-footer{grid-template-columns:1fr auto;row-gap:12px}#contacts .sc-top{grid-column:2;grid-row:1}#contacts .sc-heading{font-size:clamp(78px,25vw,120px)}}
+@media(prefers-reduced-motion:reduce){#contacts .sc-link{transition:none}}
+</style>
+<template id="sophie-module-9">
+<section id="contacts" aria-labelledby="sc-title">
+<svg class="sc-pattern" viewBox="0 0 960 465" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#B87A69" stroke-width="1.5">
+<path d="M370 0 C970 120 490 300 820 465"/><path d="M402 0 C1002 120 522 300 852 465"/><path d="M434 0 C1034 120 554 300 884 465"/><path d="M466 0 C1066 120 586 300 916 465"/><path d="M498 0 C1098 120 618 300 948 465"/><path d="M530 0 C1130 120 650 300 980 465"/>
+</svg>
+<svg class="sc-girl" viewBox="795 58 165 345" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<g stroke="#292522" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M818 383 L840 388 L838 395 Q838 402 829 402 H802 Q795 399 801 393Z M862 383 L884 387 L886 395 Q888 402 878 402 H850 Q843 400 849 394Z" fill="#F8E5D7"/>
+<path d="M800 398 H837 M848 398 H885" stroke-width="1.2" fill="none"/>
+<path d="M874 229 Q899 237 925 232 Q925 255 916 279 Q905 307 898 332 L884 388 L860 388 L869 331 L884 283 L862 332 L840 388 L816 388 L835 325 L854 273 Q864 247 874 229Z" fill="#CCBBAA"/>
+<path d="M884 283 Q889 266 894 248 M875 241 Q869 256 866 265" fill="none" stroke-width="1.4"/>
+<path d="M821 381 L840 385 M862 381 L885 384" fill="none" stroke-width="1.1"/>
+<path d="M888 99 C878 77 892 59 916 60 C941 58 955 77 953 99 Q947 119 955 139 Q965 155 951 167 Q942 174 929 164 Q914 174 900 163 Q883 168 878 153 Q875 141 886 123Z" fill="#AD9277"/>
+<path d="M905 122 L900 147 Q910 160 927 151 L933 126Z" fill="#F8E5D7"/>
+<path d="M894 89 Q899 69 918 73 Q938 75 940 96 Q942 116 929 130 Q911 143 896 124 L885 114 L893 106Z" fill="#F8E5D7"/>
+<ellipse cx="903" cy="104" rx="1.7" ry="2.1" fill="#292522" stroke="none"/>
+<path d="M900 97 Q904 95 908 98 M900 120 Q906 125 913 119" fill="none" stroke-width="1.4"/>
+<path d="M898 145 Q909 158 929 146 Q949 145 958 160 Q960 177 949 197 L924 244 Q898 253 870 238 L883 189 Q875 161 898 145Z" fill="#B87A69"/>
+<path d="M896 149 Q909 168 933 150 M873 232 Q894 245 924 238" fill="none" stroke-width="1.3"/>
+<path d="M943 154 Q957 157 957 172 Q952 199 936 223 L919 254 L904 247 L920 215 Q933 188 935 174" fill="#B87A69"/>
+<path d="M904 245 L920 252 L916 261 L900 254Z" fill="#B87A69"/>
+<path d="M900 254 L916 261 L913 266 L898 260Z" fill="#F8E5D7"/>
+<path d="M896 263 Q905 267 917 267 M917 267 L913 276" fill="none" stroke-width="1.5"/>
+<path d="M892 107 C881 96 881 81 891 70 C899 61 909 58 919 61 C940 58 953 72 954 92 C955 109 942 121 949 139 C953 150 963 159 951 170 Q938 180 923 165 C934 153 925 140 926 129 Q927 119 935 107 C942 91 929 84 917 78 Q910 92 897 97Z" fill="#AD9277"/>
+<path d="M917 78 Q916 69 919 61 M892 90 Q894 74 908 68 M929 69 Q947 77 946 94 M941 119 Q936 136 947 154" fill="none" stroke="#79634F" stroke-width="1.2"/>
+<path d="M895 152 Q882 148 875 163 L862 189 Q859 194 856 188 L842 164 L827 173 L844 207 Q852 218 863 214 Q870 212 877 202 L898 173" fill="#B87A69"/>
+<path d="M842 164 L847 173 L832 182 L827 173Z" fill="#B87A69"/>
+<g transform="rotate(-13 831 146)"><path d="M824 159 Q819 154 820 145 Q820 138 826 138 L839 145 Q845 150 844 159 Q843 166 836 173 L824 168Z" fill="#F8E5D7"/><rect x="819" y="121" width="23" height="43" rx="4" fill="#292522"/><rect x="822" y="125" width="17" height="34" rx="1" fill="#F8E5D7" stroke="none"/><path d="M828 161 H834" stroke="#F8E5D7" stroke-width="1"/><path d="M839 160 Q834 155 835 150 Q836 147 839 149 L843 155 Q846 163 839 169 L833 172 L826 168" fill="#F8E5D7" stroke-width="1.5"/></g>
+<path d="M817 113 L809 105 M830 108 L829 98 M843 111 L849 103" stroke="#B87A69" fill="none"/>
+</g>
+</svg>
+<div class="sc-layout">
+<div class="sc-left">
+<div><h2 class="sc-heading" id="sc-title">КОНТАКТЫ</h2><p class="sc-intro">Хотите записаться на занятия или задать вопрос?<br>Напишите мне удобным для вас способом.</p></div>
+<div class="sc-links">
+<a class="sc-link" data-contact="telegram" href="https://t.me/sophi_eng" target="_blank" rel="noopener noreferrer"><svg class="sc-icon" viewBox="-2 -2 30 30" aria-hidden="true"><path d="M0 8 L25 0 L19 25 L11 17 L6 21 L7 13 L25 0 M7 13 L0 8"/></svg><span><strong>Telegram</strong><small>@sophi_eng</small></span><svg class="sc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L20 4 M7 4 H20 V17"/></svg></a>
+<a class="sc-link" data-contact="vk" href="https://vk.ru/sophi_eng" target="_blank" rel="noopener noreferrer"><svg class="sc-icon" viewBox="-4 -3 34 34" aria-hidden="true"><path d="M2 0 H23 Q27 0 27 5 V17 Q27 22 22 22 H12 L5 28 V22 H2 Q-2 22 -2 17 V5 Q-2 0 2 0Z M5 8 H20 M5 14 H15"/></svg><span><strong>ВКонтакте</strong><small>vk.ru/sophi_eng</small></span><svg class="sc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L20 4 M7 4 H20 V17"/></svg></a>
+<a class="sc-link" data-contact="email"><svg class="sc-icon" viewBox="-2 -2 30 30" aria-hidden="true"><rect x="0" y="2" width="26" height="21" rx="1"/><path d="M0 3 L13 14 L26 3 M0 23 L9 12 M26 23 L17 12"/></svg><span><strong>Электронная почта</strong><small>Адрес уточняется</small></span><svg class="sc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L20 4 M7 4 H20 V17"/></svg></a>
+</div></div>
+<div class="sc-right">
+<svg class="sc-art" viewBox="444 49 516 353" role="img" aria-label="Будем на связи!">
+<g class="sc-slogan"><text x="444" y="211">БУДЕМ</text><text x="444" y="324">НА СВЯЗИ!</text></g>
+</svg>
+</div></div>
+<footer class="sc-footer"><a class="sc-logo" href="#sophie-home">sophieng.</a><a class="sc-top" href="#sophie-home" aria-label="Наверх"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39 V9 M9 24 L24 9 L39 24"/></svg></a></footer>
+</section>
+</template>
+<script>
+(window.sophieModules=window.sophieModules||[]).push({order:9,template:'sophie-module-9',section:'contacts',init:function(){
+// ========== НАСТРОЙКИ ==========
+const telegram='sophi_eng';
+const vk='sophi_eng';
+// Добавьте почтовую ссылку в разметку после подтверждения адреса.
+// ========== КОНЕЦ НАСТРОЕК ==========
+const root=document.getElementById('contacts');
+for(const [key,href,label] of [['telegram','https://t.me/'+telegram,'@'+telegram],['vk','https://vk.ru/'+vk,'vk.ru/'+vk]]){
+ const link=root.querySelector('[data-contact="'+key+'"]');link.href=href;link.querySelector('small').textContent=label;
+}
+// Один и тот же заголовочный шрифт, что в блоке 01. Без растяжения букв.
+const heading=root.querySelector('.sc-heading'),slogan=root.querySelector('.sc-slogan'),lines=[...slogan.querySelectorAll('text')];
+const home=document.getElementById('sophie-home');if(home){const family=getComputedStyle(home).getPropertyValue('--heading').trim();if(family)root.style.setProperty('--heading',family);}
+function fit(){
+ heading.style.removeProperty('font-size');const available=heading.clientWidth;const nominal=parseFloat(getComputedStyle(heading).fontSize);if(available&&heading.scrollWidth>available)heading.style.fontSize=nominal*available/heading.scrollWidth+'px';
+ slogan.style.fontSize='120px';const width=Math.max(...lines.map(t=>t.getComputedTextLength()));if(width>486)slogan.style.fontSize=120*486/width+'px';
+}
+fit();if(document.fonts)document.fonts.ready.then(fit);window.addEventListener('resize',fit,{passive:true});
 }});
 </script>
 
