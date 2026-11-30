@@ -30,6 +30,11 @@
 #sophie-home .sp-heading{margin:0;font-size:clamp(23px,2.23vw,40px);font-weight:600;line-height:1.21;letter-spacing:-.04em}
 #sophie-home .sp-cta{display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(12px,1.3vw,23px) 18px;background:var(--ink);color:var(--light);font-weight:700;font-size:clamp(15px,1.6vw,23px);line-height:1.25;border:1px solid var(--ink);border-radius:3px;transition:background .15s,color .15s}
 #sophie-home .sp-cta:hover{background:transparent;color:var(--ink)}
+#sophie-home .sp-actions{display:flex;flex-wrap:wrap;gap:12px}
+#sophie-home .sp-actions .sp-cta{flex:1 1 auto;padding-inline:clamp(12px,1.3vw,18px)}
+#sophie-home .sp-cta-secondary{background:transparent;color:var(--ink)}
+#sophie-home .sp-cta-secondary:hover{background:var(--ink);color:var(--light)}
+@media(max-width:650px){#sophie-home .sp-actions{flex-direction:column}}
 #sophie-home .sp-ribbon{position:relative;overflow:hidden;border-top:1px solid var(--ink);padding:clamp(14px,1.7vw,30px) 0 clamp(18px,2.3vw,40px);--icon-height:clamp(48px,5.5vw,98px);--icon-gap:clamp(26px,4vw,78px);background:transparent;}
 
 #sophie-home .sp-ribbon-viewport{width:100%;overflow:hidden;--edge:clamp(20px,3.5vw,72px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--edge),#000 calc(100% - var(--edge)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--edge),#000 calc(100% - var(--edge)),transparent 100%);}
@@ -212,7 +217,7 @@
 <div class="sp-wrap">
 <header class="sp-header"><a class="sp-logo" href="#sophie-home">sophieng.</a><nav class="sp-nav" aria-label="Основное меню"><a href="#about">Обо мне</a><a href="#lessons">Занятия</a><a href="#schedule">Расписание</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><details class="sp-mobile"><summary>Меню ☰</summary><nav aria-label="Основное меню"><a href="#about">Обо мне</a><a href="#lessons">Занятия</a><a href="#schedule">Расписание</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav></details></header>
 <div class="sp-hero"><div class="sp-left"><h1 class="sp-title" lang="en" aria-label="English with Sophie."><span>ENGLISH</span><span>WITH</span><span>SOPHIE.</span></h1><p class="sp-note">Индивидуальные занятия<br>для подростков<br>и взрослых.</p></div>
-<div class="sp-right"><figure class="sp-photo-wrap"><div class="sp-photo"><span>ФОТО</span><!-- Позднее замените span на img с адресом фотографии --></div><figcaption class="sp-tag" lang="en">MEET YOUR TEACHER</figcaption></figure><h2 class="sp-heading">Английский для учёбы, общения и для себя.</h2><a class="sp-cta" href="#lessons">О занятиях</a></div></div>
+<div class="sp-right"><figure class="sp-photo-wrap"><div class="sp-photo"><span>ФОТО</span><!-- Позднее замените span на img с адресом фотографии --></div><figcaption class="sp-tag" lang="en">MEET YOUR TEACHER</figcaption></figure><h2 class="sp-heading">Английский для учёбы, общения и для себя.</h2><div class="sp-actions"><a class="sp-cta" href="#contacts">Записаться на занятие</a><a class="sp-cta sp-cta-secondary" href="#lessons">О занятиях</a></div></div></div>
 <div class="sp-ribbon"><div class="sp-ribbon-viewport"><div class="sp-track" aria-hidden="true"><div class="sp-group"><svg class="sp-icon" viewBox="39.000 8.171 122.000 138.829" style="--ratio:0.878782" aria-hidden="true"><g xmlns="http://www.w3.org/2000/svg" stroke="#292522" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
 <path d="M52 139 Q48 115 56 93 Q65 74 85 77 L104 77 Q129 82 139 105 L148 139Z" fill="#B87A69" />
 <path d="M78 70 L78 85 Q91 96 103 83 L102 65" fill="#F8E5D7" />
